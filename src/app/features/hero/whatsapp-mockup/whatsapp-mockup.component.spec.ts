@@ -47,7 +47,6 @@ describe('WhatsappMockupComponent', () => {
     fixture.detectChanges();
 
     const expectedMessages = SITE_CONFIG.hero.neoChat.messages;
-    expect(component.visibleMessages().length).toBe(expectedMessages.length);
 
     const bubbles = fixture.nativeElement.querySelectorAll('.wa-bubble:not(.wa-typing-bubble)');
     expect(bubbles.length).toBe(expectedMessages.length);

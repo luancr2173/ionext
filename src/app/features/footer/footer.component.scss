@@ -78,9 +78,12 @@
 .footer-links-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 0;
 
   a {
+    /* alvo de toque ≥ 24 px (WCAG 2.2 AA) */
+    display: inline-block;
+    padding-block: 5px;
     font-size: var(--font-size-body-sm);
     color: var(--fg-muted);
     transition: color var(--duration-fast) var(--ease-out);
@@ -208,6 +211,7 @@
 }
 
 .motion-pill-btn {
+  min-height: 28px;
   background: transparent;
   border: none;
   border-radius: var(--radius-full);

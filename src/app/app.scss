@@ -8,6 +8,10 @@
 main {
   display: block;
   width: 100%;
+  /* reserva a tela enquanto a rota carrega: sem isso o rodapé aparece no topo
+     e depois desce (CLS 0,95 medido no desktop) */
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .section-wrapper {

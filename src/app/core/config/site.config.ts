@@ -305,6 +305,18 @@ export const SITE_CONFIG = {
         'Registra cada conversa no seu CRM',
       ],
       cta: 'Quero um Neo na minha empresa',
+      /** Ficha que o Neo monta durante a conversa de demonstração (mesmo conteúdo do chat, nada além). */
+      lead: {
+        title: 'Ficha do contato',
+        note: 'Gerada pelo Neo durante a conversa · demonstração',
+        steps: ['Chegou', 'Entendido', 'Qualificado', 'No CRM'],
+        fields: [
+          { label: 'Origem', value: 'WhatsApp · 14:20' },
+          { label: 'Desafio', value: 'Demora para responder; clientes esfriam antes do agendamento' },
+          { label: 'Próximo passo', value: 'Diagnóstico gratuito de 30 min' },
+        ],
+        done: 'Registrado no CRM',
+      },
     },
     finalCta: {
       lead: 'Seu próximo cliente',

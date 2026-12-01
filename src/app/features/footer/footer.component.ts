@@ -28,7 +28,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
         <div class="footer-nav-grid" appReveal [appRevealDelay]="100">
           <!-- Col 1: Navegação -->
           <div class="footer-col">
-            <h4 class="footer-col-title">Navegação</h4>
+            <h2 class="footer-col-title">Navegação</h2>
             <ul class="footer-links-list">
               @for (link of navLinks; track link.href) {
                 <li>
@@ -48,7 +48,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
 
           <!-- Col 2: Produtos -->
           <div class="footer-col">
-            <h4 class="footer-col-title">Produtos</h4>
+            <h2 class="footer-col-title">Produtos</h2>
             <ul class="footer-links-list">
               @for (prod of products; track prod.id) {
                 <li>
@@ -62,7 +62,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
 
           <!-- Col 3: Contato & Social -->
           <div class="footer-col">
-            <h4 class="footer-col-title">Conecte-se</h4>
+            <h2 class="footer-col-title">Conecte-se</h2>
             <ul class="footer-contact-icons" aria-label="Canais de contato">
               <li>
                 <a
@@ -148,6 +148,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
                 type="button"
                 class="motion-pill-btn"
                 [class.is-active]="motionService.motionMode() === 'auto'"
+                [attr.aria-pressed]="motionService.motionMode() === 'auto'"
                 (click)="setMotionMode('auto')"
                 aria-label="Animações automáticas (segue o sistema)"
               >
@@ -157,6 +158,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
                 type="button"
                 class="motion-pill-btn"
                 [class.is-active]="motionService.motionMode() === 'enabled'"
+                [attr.aria-pressed]="motionService.motionMode() === 'enabled'"
                 (click)="setMotionMode('enabled')"
                 aria-label="Animações ativadas"
               >
@@ -166,6 +168,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
                 type="button"
                 class="motion-pill-btn"
                 [class.is-active]="motionService.motionMode() === 'disabled'"
+                [attr.aria-pressed]="motionService.motionMode() === 'disabled'"
                 (click)="setMotionMode('disabled')"
                 aria-label="Animações desativadas"
               >

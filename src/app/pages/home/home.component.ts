@@ -115,9 +115,34 @@ import { SmoothScrollService, motionRuntimeAvailable } from '../../core/services
             </svg>
           </a>
         </div>
-        <div class="neo-device" data-parallax>
+        <div class="neo-device">
           <div class="neo-halo" aria-hidden="true"></div>
           <app-whatsapp-mockup />
+
+          <!-- Ficha que o Neo monta enquanto conversa: o funil acontecendo em miniatura -->
+          <aside class="neo-lead" aria-label="Ficha do contato gerada pelo Neo (demonstração)">
+            <header class="neo-lead-head">
+              <p class="mono-label">{{ home.neo.lead.title }}</p>
+              <span class="neo-lead-done" data-lead-done>
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {{ home.neo.lead.done }}
+              </span>
+            </header>
+            <ol class="neo-lead-steps">
+              @for (step of home.neo.lead.steps; track step; let i = $index) {
+                <li class="neo-lead-step" [attr.data-lead-step]="i"><span class="neo-lead-dot" aria-hidden="true"></span>{{ step }}</li>
+              }
+            </ol>
+            <dl class="neo-lead-fields">
+              @for (f of home.neo.lead.fields; track f.label; let i = $index) {
+                <div class="neo-lead-field" [attr.data-lead-field]="i">
+                  <dt class="mono-label">{{ f.label }}</dt>
+                  <dd>{{ f.value }}</dd>
+                </div>
+              }
+            </dl>
+            <p class="neo-lead-note">{{ home.neo.lead.note }}</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -205,6 +230,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly ngZone = inject(NgZone);
 
   private ctx?: gsap.Context;
+  private neoMM?: gsap.MatchMedia;
   private marqueeTick?: (time: number, delta: number) => void;
   private viewReady = false;
 
@@ -269,20 +295,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           });
         });
 
-        // celular do Neo com paralaxe
-        const device = root.querySelector('[data-parallax]');
-        if (device) {
-          gsap.fromTo(
-            device,
-            { yPercent: 10 },
-            {
-              yPercent: -10,
-              ease: 'none',
-              scrollTrigger: { trigger: device, start: 'top bottom', end: 'bottom top', scrub: true },
-            },
-          );
-        }
-
         // barra de progresso do processo
         const process = root.querySelector('[data-process]');
         const progress = root.querySelector('[data-progress]');
@@ -298,6 +310,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           );
         }
       }, root);
+
+      this.setupNeoConversation(root);
 
       // letreiro: velocidade base + empurrão da velocidade do scroll
       const track = root.querySelector<HTMLElement>('[data-marquee]');
@@ -319,7 +333,91 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     ScrollTrigger.refresh();
   }
 
+
+  /**
+   * Momento de apoio da home: a conversa do Neo avança com a rolagem e, ao lado,
+   * a ficha do contato vai sendo preenchida (chegou → entendido → qualificado → CRM).
+   * Desktop: a seção fica fixa enquanto a conversa acontece. Celular: sem fixar,
+   * a conversa avança enquanto a seção atravessa a tela. Sem animações: tudo
+   * visível desde o início (nada é revelado só por movimento).
+   */
+  private setupNeoConversation(root: HTMLElement): void {
+    const section = root.querySelector<HTMLElement>('#neo');
+    const mockup = root.querySelector<HTMLElement>('app-whatsapp-mockup');
+    if (!section || !mockup) return;
+
+    const messages = SITE_CONFIG.hero.neoChat.messages;
+    this.neoMM = gsap.matchMedia();
+    this.neoMM.add(
+      { desktop: '(min-width: 1024px) and (min-height: 640px)', mobile: '(max-width: 1023.98px), (max-height: 639.98px)' },
+      (ctx) => {
+        const desktop = !!ctx.conditions?.['desktop'];
+        mockup.classList.add('is-scrub');
+        section.classList.add('is-live');
+
+        const rows = (sel: string) => Array.from(section.querySelectorAll<HTMLElement>(sel));
+        const hidden = { gridTemplateRows: '0fr', paddingTop: 0, autoAlpha: 0 };
+        gsap.set(rows('[data-wa-row], [data-wa-typing]'), hidden);
+        gsap.set(rows('[data-lead-field]'), { autoAlpha: 0, y: 10 });
+        gsap.set(rows('[data-lead-done]'), { autoAlpha: 0, scale: 0.85 });
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out', duration: 0.5 },
+          scrollTrigger: desktop
+            ? { trigger: section, start: 'top top', end: '+=170%', pin: true, scrub: 0.8, anticipatePin: 1 }
+            : { trigger: section.querySelector('.neo-device') ?? mockup, start: 'top 75%', end: 'bottom 70%', scrub: 0.8 },
+        });
+
+        const show = (el: Element | null) => (el ? { gridTemplateRows: '1fr', paddingTop: 6, autoAlpha: 1 } : {});
+        const field = (i: number) => tl.to(section.querySelector(`[data-lead-field="${i}"]`), { autoAlpha: 1, y: 0 }, '<0.1');
+
+        messages.forEach((_msg, i) => {
+          const row = section.querySelector(`[data-wa-row="${i}"]`);
+          const typing = section.querySelector(`[data-wa-typing="${i}"]`);
+          if (typing) {
+            tl.to(typing, show(typing), i === 0 ? 0 : '+=0.2');
+            tl.to(typing, { ...hidden, duration: 0.25 }, '+=0.35');
+            tl.to(row, show(row), '<');
+          } else {
+            tl.to(row, show(row), '+=0.25');
+          }
+          // a ficha acompanha a conversa
+          if (i < 3) tl.addLabel(`step${i}`, '<');
+          if (i === 0) field(0);
+          if (i === 1) field(1);
+          if (i === messages.length - 1) field(2);
+        });
+        tl.addLabel('step3', '+=0.2');
+        tl.to(section.querySelector('[data-lead-done]'), { autoAlpha: 1, scale: 1, ease: 'back.out(2)' }, 'step3');
+        tl.to({}, { duration: 0.4 }); // respiro antes de soltar a seção
+
+        // os passos dependem da direção: ao voltar a rolagem, apagam de novo
+        tl.eventCallback('onUpdate', () => this.syncLeadSteps(section, tl));
+
+        return () => {
+          mockup.classList.remove('is-scrub');
+          section.classList.remove('is-live');
+          section.querySelectorAll('[data-lead-step]').forEach((s) => s.classList.remove('is-on'));
+        };
+      },
+    );
+  }
+
+  /** Acende os passos da ficha conforme o progresso da timeline (funciona nos dois sentidos). */
+  private syncLeadSteps(section: HTMLElement, tl: gsap.core.Timeline): void {
+    const t = tl.time();
+    // mantém a última mensagem à vista, como no app
+    const area = section.querySelector<HTMLElement>('.wa-messages');
+    if (area) area.scrollTop = area.scrollHeight;
+    section.querySelectorAll<HTMLElement>('[data-lead-step]').forEach((el, i) => {
+      const at = tl.labels[`step${i}`];
+      el.classList.toggle('is-on', at !== undefined && t >= at);
+    });
+  }
+
   private teardown(): void {
+    this.neoMM?.revert();
+    this.neoMM = undefined;
     this.ctx?.revert();
     this.ctx = undefined;
     if (this.marqueeTick) {

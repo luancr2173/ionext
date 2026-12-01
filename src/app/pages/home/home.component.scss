@@ -382,6 +382,159 @@
   pointer-events: none;
 }
 
+/* ---- Ficha do contato (o funil em miniatura ao lado da conversa) ---- */
+.neo-device {
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  @media (min-width: 1000px) {
+    align-items: flex-start;
+    padding-bottom: 96px; /* espaço para a ficha sobreposta */
+
+    app-whatsapp-mockup {
+      width: 290px;
+    }
+  }
+}
+
+.neo-lead {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 360px);
+  padding: 18px 18px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.35);
+  color: var(--fg);
+
+  @media (min-width: 1000px) {
+    /* sobrepõe só a borda do celular: profundidade sem esconder a conversa */
+    position: absolute;
+    left: 270px;
+    bottom: 0;
+    width: 252px;
+  }
+}
+
+.neo-lead-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+
+  .mono-label {
+    color: var(--fg-muted);
+    white-space: nowrap;
+  }
+}
+
+.neo-lead-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.neo-lead-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.neo-lead-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10.5px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--fg);
+  transition: color 0.35s var(--ease-out);
+}
+
+.neo-lead-dot {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transition:
+    transform 0.45s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+/* no modo guiado pela rolagem os passos começam apagados e acendem um a um */
+.neo.is-live {
+  .neo-lead-step:not(.is-on) {
+    color: var(--fg-muted);
+
+    .neo-lead-dot {
+      background: var(--line);
+      transform: scaleX(0.35);
+    }
+  }
+}
+
+.neo-lead-fields {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+
+  dt {
+    color: var(--fg-muted);
+    margin-bottom: 2px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+
+.neo-lead-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+/* desktop com movimento: a seção vira uma "tela" fixa enquanto a conversa acontece */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .neo.is-live {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--nav-height, 72px) + 16px) 0 24px;
+
+    .neo-grid {
+      width: 100%;
+    }
+
+    .neo-copy .sec-title {
+      font-size: clamp(2.5rem, 4.2vw, 4.25rem);
+    }
+
+    .neo-bullets {
+      margin: 24px 0 28px;
+    }
+  }
+}
+
 /* ===================================================== Processo */
 
 .process {
