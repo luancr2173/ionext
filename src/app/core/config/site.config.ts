@@ -1098,4 +1098,18 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     imageMobile: '/assets/portfolio/studio-pilates-mobile.jpg',
     whatsappMessage: 'Olá! Vi o modelo de site de studio de pilates no portfólio da Ionext e quero um site assim para o meu studio.',
   },
+  {
+    slug: 'studio-funcional',
+    sector: 'academias',
+    name: 'Studio de treino funcional',
+    segment: 'Preto e dourado',
+    concept: 'Um halter dourado em 3D que acompanha a rolagem de página em página.',
+    description:
+      'Site completo com 5 páginas (início, método, desafio, quem somos e contato): desafio de 21 dias com contagem regressiva, equipe em crachás e inscrição pelo WhatsApp.',
+    features: ['Cena 3D própria', '5 páginas', 'Desafio com contagem regressiva', 'Feito para o celular'],
+    url: '/modelos/studio-funcional/index.html',
+    image: '/assets/portfolio/studio-funcional.jpg',
+    imageMobile: '/assets/portfolio/studio-funcional-mobile.jpg',
+    whatsappMessage: 'Olá! Vi o modelo de site de studio de treino funcional no portfólio da Ionext e quero um site assim para o meu studio.',
+  },
 ];
