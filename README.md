@@ -64,6 +64,7 @@ node_modules/node/bin/node.exe node_modules/@angular/cli/bin/ng.js serve
 - `/portfolio?ramo=barbearias` — só os modelos de barbearia e salão
 - `/portfolio?ramo=restaurantes` — só os modelos de lanchonete, restaurante e pizzaria
 - `/portfolio?ramo=celulares` — só os modelos de celulares e assistência técnica
+- `/portfolio?ramo=moda` — só os modelos de loja de roupas e moda
 
 Os modelos **não usam nome de marca nem de profissional** (aparecem como "Sua Clínica", "Sua Barbearia", "Nome do(a) dentista", "Nome do barbeiro"), para não coincidir com negócios reais; endereço, telefone e preços são de exemplo; cada modelo tem um selo de "Modelo de demonstração" no topo, `noindex` e uma nota no rodapé. O Neo (agente de WhatsApp) envia este link quando o cliente demonstra interesse e apresenta os sites como modelos, nunca como clientes.
 
@@ -81,6 +82,7 @@ Os modelos **não usam nome de marca nem de profissional** (aparecem como "Sua C
 | Assistência express | Celulares & assistência | `public/modelos/assistencia-express/` | Smartphone em vista explodida técnica com tela OLED e camadas alinhadas | Escuro `#090d14` + ciano elétrico `#00e5ff` · Syne + Space Grotesk + JetBrains Mono |
 | Loja de celulares | Celulares & assistência | `public/modelos/loja-smartphones/` | iPhone 17 em titânio azul aço com módulo em pílula, que alterna para Xiaomi e Galaxy com giro ao clicar | Preto grafite `#0b0c0f` + dourado titânio `#dfab52` · Bodoni Moda + Instrument Sans + IBM Plex Mono |
 | Laboratório de placas | Celulares & assistência | `public/modelos/reparo-placas/` | Microprocessador BGA e circuitos em escala nanométrica pulsando dados | Preto profundo `#080c0a` + verde esmeralda `#00f58d` · Space Grotesk + Instrument Sans + JetBrains Mono |
+| Loja de roupas autoral (TRAMA, marca fictícia) | Lojas de roupa & moda | `public/modelos/loja-roupas/` | Camiseta 3D com trama de sarja num cabide de madeira; balança com o cursor, faz onda ao toque e gira ao arrastar. Sacola funcional que monta o pedido no WhatsApp; fotos de pessoas do Unsplash (créditos no rodapé) | Quase-preto `#0c0c0d` + limão `#d7ff3d` · Archivo expandida + Instrument Serif + JetBrains Mono |
 
 - **Novo ramo ou modelo**: acrescente o ramo em `PORTFOLIO_SECTORS` (id, nome e CTA do fim da página) e o modelo em `PORTFOLIO_ITEMS` com o `sector` certo. O aviso do botão de WhatsApp dos modelos se adapta ao ramo pela opção `copy` do `initModelo` (ex.: "WhatsApp da barbearia", "O cliente").
 

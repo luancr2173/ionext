@@ -811,7 +811,7 @@ export const SITE_CONFIG = {
 
 /** Sites-modelo do portfólio (sem marca real; arquivos em public/modelos/<slug>/). */
 /** Ramos de atuação do portfólio. O id vai na URL: /portfolio?ramo=barbearias */
-export type PortfolioSectorId = 'clinicas' | 'barbearias' | 'restaurantes' | 'celulares' | 'academias';
+export type PortfolioSectorId = 'clinicas' | 'barbearias' | 'restaurantes' | 'celulares' | 'academias' | 'moda';
 
 export interface PortfolioSector {
   id: PortfolioSectorId;
@@ -869,6 +869,16 @@ export const PORTFOLIO_SECTORS: readonly PortfolioSector[] = [
       em: 'a próxima.',
       text: 'Conte como você capta alunos hoje. A gente mostra como ficaria o seu site, com planos, horários e aula experimental pelo WhatsApp em cada botão.',
       message: 'Olá! Vi o portfólio de sites da Ionext e quero um site assim para a minha academia, box ou studio.',
+    },
+  },
+  {
+    id: 'moda',
+    label: 'Lojas de roupa & moda',
+    cta: {
+      lead: 'A sua loja pode ser',
+      em: 'a próxima.',
+      text: 'Conte como você vende hoje. A gente mostra como ficaria o seu site, com coleção, looks, guia de medidas e a sacola que fecha o pedido no WhatsApp.',
+      message: 'Olá! Vi o portfólio de sites da Ionext e quero um site assim para a minha loja de roupas.',
     },
   },
 ];
@@ -1111,5 +1121,19 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     image: '/assets/portfolio/studio-funcional.jpg',
     imageMobile: '/assets/portfolio/studio-funcional-mobile.jpg',
     whatsappMessage: 'Olá! Vi o modelo de site de studio de treino funcional no portfólio da Ionext e quero um site assim para o meu studio.',
+  },
+  {
+    slug: 'loja-roupas',
+    sector: 'moda',
+    name: 'Loja de roupas autoral',
+    segment: 'Escuro e editorial',
+    concept: 'Uma camiseta 3D num cabide de madeira que balança com o toque e o cursor.',
+    description:
+      'Loja que vende pelo WhatsApp: coleção com filtro, cor e tamanho, looks prontos com fotos de pessoas, guia de medidas e sacola que monta o pedido e envia pelo WhatsApp.',
+    features: ['Cena 3D própria', 'Sacola com pedido no WhatsApp', 'Looks e guia de medidas', 'Feito para o celular'],
+    url: '/modelos/loja-roupas/index.html',
+    image: '/assets/portfolio/loja-roupas.jpg',
+    imageMobile: '/assets/portfolio/loja-roupas-mobile.jpg',
+    whatsappMessage: 'Olá! Vi o modelo de site de loja de roupas no portfólio da Ionext e quero um site assim para a minha loja.',
   },
 ];
