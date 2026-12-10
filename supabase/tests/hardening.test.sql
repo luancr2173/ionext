@@ -15,9 +15,9 @@ grant all on ids to authenticated;
 
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
-insert into ids select 'ta', public.create_tenant('Empresa A', 'teste');
+insert into ids select 'ta', public.create_tenant('Empresa A', 'teste', '11222333000181');
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
-insert into ids select 'tb', public.create_tenant('Empresa B', 'teste');
+insert into ids select 'tb', public.create_tenant('Empresa B', 'teste', '52998224725');
 reset role;
 
 insert into ids select 'stage_b', id from public.pipeline_stages where tenant_id = (select v from ids where k = 'tb');
