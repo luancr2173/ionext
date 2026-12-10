@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loja autoral, confiante, editorial — fala de tecido e corte, não de "experiência".
-   IDEA: a arara do ateliê — uma camiseta pendurada no cabide que o visitante toca e balança.
-   PICTURE: camiseta 3D com trama de sarja num cabide de madeira, iluminado no escuro; peças desenhadas como moldes.
+   IDEA: a peça-assinatura da marca girando em 360° — o visitante arrasta e vê todos os ângulos.
+   PICTURE: camiseta 3D grafite estonada com a estampa TRAMA na frente e etiqueta nas costas, iluminado no escuro; peças desenhadas como moldes.
    COLOUR/TYPE: quase-preto #0c0c0d, linho #f1eee6, um acento limão #d7ff3d só em ação; Archivo expandida + Instrument Serif itálica + mono.
    LAYOUT: hero assimétrico, linhas finas, grade de produtos sem caixas, trilho de looks, sacola lateral. */
 :root{color-scheme:dark;--bg:#0c0c0d;--bg2:#141416;--ink:#f1eee6;--mute:rgba(241,238,230,.62);--line:rgba(241,238,230,.13);--acc:#d7ff3d;--acc-ink:#0c0c0d;--disp:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </header>
 
 <style>
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,18px) clamp(36px,6vh,72px);overflow:hidden;background:radial-gradient(60% 70% at 72% 42%,#1e1e21 0%,var(--bg) 70%)}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,18px) clamp(36px,6vh,72px);overflow:hidden;background:radial-gradient(42% 60% at 74% 46%,#2e2d30 0%,#18181a 45%,var(--bg) 78%)}
 .stage{position:absolute;inset:0;touch-action:pan-y}
 .stage canvas{width:100%;height:100%;display:block;transition:opacity 1.2s}
 .stage .fb{position:absolute;right:8%;top:16%;height:66%;display:none}
@@ -76,12 +76,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hint i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:drip 1.8s cubic-bezier(.7,0,.3,1) infinite}
 @keyframes drip{from{translate:0 -100%}to{translate:0 100%}}
 @media(max-width:900px){.facts{display:none}}
-@media(max-width:760px){.hero{padding-top:62svh}.hero::after{background:linear-gradient(0deg,rgba(12,12,13,.96) 0%,rgba(12,12,13,.75) 38%,transparent 56%)}.stage{height:100svh;bottom:auto}.hint{display:none}.stage .fb{right:50%;translate:50% 0;top:10%;height:48%}}
+@media(max-width:760px){.hero{padding-top:62svh;background:radial-gradient(70% 40% at 50% 28%,#2e2d30 0%,#18181a 50%,var(--bg) 85%)}.hero::after{background:linear-gradient(0deg,rgba(12,12,13,.96) 0%,rgba(12,12,13,.75) 38%,transparent 56%)}.stage{height:100svh;bottom:auto}.hint{display:none}.stage .fb{right:50%;translate:50% 0;top:10%;height:48%}}
 </style>
 <section class="hero" id="topo">
   <div class="stage" id="stage" aria-hidden="true">
     <canvas id="gl"></canvas>
-    <svg class="fb" viewBox="0 0 200 220"><path d="M100 30 v-14 a10 10 0 1 1 10 -10" fill="none" stroke="#c4c4c8" stroke-width="3"/><path d="M76 34 Q100 58 124 34 L173 48 L199 96 L175 110 L161 92 L164 216 Q100 220 36 216 L39 92 L25 110 L1 96 L27 48 Z" fill="#ddd6c6"/><path d="M22 54 Q60 34 100 30 Q140 34 178 54" fill="none" stroke="#8a5a34" stroke-width="8" stroke-linecap="round"/></svg>
+    <svg class="fb" viewBox="0 0 200 200"><path d="M76 24 Q100 44 124 24 L172 40 L199 88 L174 104 L160 84 L162 196 Q100 200 38 196 L40 84 L26 104 L1 88 L28 40 Z" fill="#3a3836"/><path d="M76 24 Q100 44 124 24" fill="none" stroke="#2e2c2a" stroke-width="5"/><text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="30" fill="#e6dcc6">TRAMA</text><path d="M62 74h76M62 116h76" stroke="#b4643c" stroke-width="3"/></svg>
   </div>
   <div class="hcopy">
     <span class="lbl">Drop 07 · Verão 2027 · Feito em Brasília</span>
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>Linho, sarja e algodão orgânico cortados em lotes pequenos. Cada peça sai numerada do ateliê — e você compra direto com quem costurou, pelo WhatsApp.</p>
     <div class="row"><a class="btn cta" data-wa="hero" href="#" target="_blank" rel="noopener">Comprar pelo WhatsApp <span aria-hidden="true">↗</span></a><a class="btn" href="#colecao">Ver a coleção</a></div>
   </div>
-  <div class="hint">Toque na camiseta <i></i></div>
+  <div class="hint">Arraste para girar · <b id="view" style="color:var(--ink);font-weight:500">Frente</b> <i></i></div>
 </section>
 
 <style>
@@ -583,157 +583,194 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
 
 const stage = document.getElementById('stage'), canvas = document.getElementById('gl');
+const viewEl = document.getElementById('view');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
 catch(e) { stage.classList.add('nogl'); canvas.remove(); }
 
 if(renderer){
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-  scene.environmentIntensity = .28;
-  const camera = new THREE.PerspectiveCamera(35, 1, .1, 50); camera.position.set(0, 0, 7.5); camera.lookAt(0,0,0);
+  scene.environmentIntensity = .5;
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 50); camera.position.set(0, .12, 8); camera.lookAt(0, 0, 0);
 
-  const key = new THREE.DirectionalLight('#fff4e6', 2.6); key.position.set(-6, 2, 1.2); scene.add(key);
-  const rim = new THREE.DirectionalLight('#d7ff3d', 3.2); rim.position.set(4, 1.5, -3); scene.add(rim);
-  scene.add(new THREE.AmbientLight('#ffffff', .08));
+  const key = new THREE.DirectionalLight('#fff3e6', 2.6); key.position.set(-3, 3.5, 4.5); scene.add(key);
+  const rim = new THREE.DirectionalLight('#ffffff', 3.2); rim.position.set(3.5, 2, -4); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight('#d7ff3d', .35); rim2.position.set(-4, -.5, -3); scene.add(rim2);
+  scene.add(new THREE.AmbientLight('#ffffff', .35));
 
-  // trama de sarja desenhada em canvas: vira cor e relevo do tecido
-  const tc = document.createElement('canvas'); tc.width = tc.height = 128; const g = tc.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(0,0,128,128);
-  g.strokeStyle = '#cfcac0'; g.lineWidth = 3;
-  for(let i=-128;i<256;i+=8){ g.beginPath(); g.moveTo(i,0); g.lineTo(i+128,128); g.stroke(); }
-  for(let i=0;i<900;i++){ g.fillStyle = `rgba(0,0,0,${Math.random()*.06})`; g.fillRect(Math.random()*128, Math.random()*128, 1, 1); }
-  const tex = new THREE.CanvasTexture(tc); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(12, 10); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-
-  // molde da camiseta desenhado em canvas: vira a máscara (alphaMap) do tecido
-  const W = 3.2, H = 2.75, SX = 96, SY = 84, TOP = 1.4;
-  const mc = document.createElement('canvas'); mc.width = 512; mc.height = 440; const m = mc.getContext('2d');
-  m.fillStyle = '#000'; m.fillRect(0, 0, 512, 440); m.fillStyle = '#fff';
-  const P = (u, v) => [u*512, v*440];
-  m.beginPath(); m.moveTo(...P(.38,.015));
-  m.quadraticCurveTo(...P(.5,.13), ...P(.62,.015));
-  m.lineTo(...P(.865,.085)); m.lineTo(...P(.995,.33)); m.lineTo(...P(.875,.395)); m.lineTo(...P(.805,.30));
-  m.quadraticCurveTo(...P(.81,.65), ...P(.825,.985)); m.quadraticCurveTo(...P(.5,1.0), ...P(.175,.985));
-  m.quadraticCurveTo(...P(.19,.65), ...P(.195,.30)); m.lineTo(...P(.125,.395)); m.lineTo(...P(.005,.33)); m.lineTo(...P(.135,.085));
-  m.closePath(); m.fill();
-  const maskData = m.getImageData(0, 0, 512, 440).data;
-  const inTee = (u, v) => maskData[((Math.min(439, Math.max(0, ((1 - v)*440)|0)))*512 + Math.min(511, Math.max(0, (u*512)|0)))*4] > 127;
-  const mask = new THREE.CanvasTexture(mc);
-  const geo = new THREE.PlaneGeometry(W, H, SX, SY);
-  const base = geo.attributes.position.array.slice();
-  const cloth = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({color:'#ddd6c6', map:tex, bumpMap:tex, bumpScale:1.2, alphaMap:mask, alphaTest:.5, roughness:.88, sheen:1, sheenRoughness:.45, sheenColor:'#ffffff', side:THREE.DoubleSide}));
-  cloth.frustumCulled = false;
-  const rig = new THREE.Group(); rig.add(cloth); scene.add(rig);
-  cloth.position.y = TOP - H/2; // gola presa ao cabide
-
-  // cabide de madeira com gancho de metal, apoiado nos ombros da camiseta
-  const wood = new THREE.MeshPhysicalMaterial({color:'#8a5a34', roughness:.45, clearcoat:.8, clearcoatRoughness:.3});
-  const metal = new THREE.MeshPhysicalMaterial({color:'#c4c4c8', metalness:1, roughness:.22, clearcoat:1});
-  const sh = .37*W, sy = TOP - .1*H;
-  const arm = new THREE.CatmullRomCurve3([new THREE.Vector3(-sh-.08, sy-.03, .05), new THREE.Vector3(-sh*.5, TOP-.01, .07), new THREE.Vector3(0, TOP+.07, .07), new THREE.Vector3(sh*.5, TOP-.01, .07), new THREE.Vector3(sh+.08, sy-.03, .05)]);
-  rig.add(new THREE.Mesh(new THREE.TubeGeometry(arm, 80, .055, 16), wood));
-  [-1, 1].forEach(k => { const cap = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 12), wood); cap.position.set(k*(sh+.08), sy-.03, .05); rig.add(cap); });
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .26, 12), metal); stem.position.set(0, TOP+.2, .07); rig.add(stem);
-  const hook = new THREE.Mesh(new THREE.TorusGeometry(.13, .016, 12, 40, Math.PI*1.3), metal); hook.position.set(.13, TOP+.33, .07); hook.rotation.z = -.15; rig.add(hook);
-
-  // alvo invisível para o raycast (sem deformação)
-  const pickPlane = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({visible:false}));
-  pickPlane.position.copy(cloth.position); rig.add(pickPlane);
-
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9,9);
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const ptr = {x:0, y:0, on:false, push:0, tx:0, ty:0};
-  const pulse = {x:0, y:0, t:9};
-  const drag = {down:false, active:false, sx:0, sy:0, lx:0, rot:0, vel:0, cur:0};
-  let animate = window.__motion ? window.__motion() : true, visible = true, scrollP = 0, sm = 0;
-
-  function hit(e){
-    const r = canvas.getBoundingClientRect();
-    ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
-    ray.setFromCamera(ndc, camera);
-    const h = ray.intersectObject(pickPlane)[0];
-    return h && inTee(h.uv.x, h.uv.y) ? {x:(h.uv.x-.5)*W, y:(h.uv.y-.5)*H} : null;
+  // ---------- estampa: algodão estonado grafite + TRAMA na frente, etiqueta nas costas ----------
+  try { await Promise.race([document.fonts.load('900 120px Archivo'), new Promise(r => setTimeout(r, 1500))]); } catch(e) {}
+  const TW = 2048, TH = 1024;
+  const tc = document.createElement('canvas'); tc.width = TW; tc.height = TH; const g = tc.getContext('2d');
+  g.fillStyle = '#2b2a29'; g.fillRect(0, 0, TW, TH);
+  const rnd = (a, b) => a + Math.random()*(b - a);
+  for(let i=0;i<70;i++){ const x=rnd(0,TW), y=rnd(0,TH), r=rnd(80,260), gr=g.createRadialGradient(x,y,0,x,y,r); const l=Math.random()<.5; gr.addColorStop(0, l?'rgba(255,255,255,.05)':'rgba(0,0,0,.09)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(x-r,y-r,2*r,2*r); }
+  for(let i=0;i<500;i++){ g.fillStyle = `rgba(255,255,255,${rnd(.004,.02)})`; g.fillRect(rnd(0,TW), 0, rnd(1,4), TH); }
+  for(let i=0;i<26000;i++){ g.fillStyle = Math.random()<.5 ? `rgba(255,255,255,${rnd(0,.05)})` : `rgba(0,0,0,${rnd(0,.08)})`; g.fillRect(rnd(0,TW), rnd(0,TH), 2, 2); }
+  // barra e costura
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, TH - 46, TW, 46);
+  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(0, TH - 40); g.lineTo(TW, TH - 40); g.stroke(); g.setLineDash([]);
+  const CREAM = '#e6dcc6', RUST = '#b4643c';
+  function band(cx, y, w){
+    g.fillStyle = RUST; g.fillRect(cx - w/2, y, w, 7); g.fillRect(cx - w/2, y + 34, w, 7);
+    g.strokeStyle = CREAM; g.lineWidth = 6;
+    for(let x = cx - w/2 + 14; x < cx + w/2 - 10; x += 34){ g.beginPath(); g.moveTo(x, y + 12); g.lineTo(x + 18, y + 30); g.moveTo(x + 18, y + 12); g.lineTo(x, y + 30); g.stroke(); }
   }
+  // frente (u = .25)
+  const fx = TW*.25, fy = TH*.33;
+  band(fx, fy - 84, 470);
+  g.fillStyle = CREAM; g.font = '900 128px Archivo, "Arial Black", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.save(); g.translate(fx, fy + 22); g.scale(1.1, 1); g.fillText('TRAMA', 0, 0); g.restore();
+  band(fx, fy + 92, 470);
+  g.save(); g.beginPath(); g.rect(fx - 250, fy - 90, 500, 230); g.clip();
+  g.globalCompositeOperation = 'source-atop';
+  for(let i=0;i<9000;i++){ g.fillStyle = `rgba(47,46,44,${rnd(.25,.9)})`; g.fillRect(fx - 250 + rnd(0,500), fy - 90 + rnd(0,230), rnd(1,4), rnd(1,3)); }
+  g.restore();
+  // costas (u = .75): etiqueta pequena perto da gola
+  const bx = TW*.75, by = TH*.13;
+  g.fillStyle = CREAM; g.font = '900 52px Archivo, "Arial Black", sans-serif'; g.fillText('TRAMA', bx, by);
+  g.font = '500 16px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(230,220,198,.75)'; g.fillText('ROUPA DE AUTOR · DROP 07', bx, by + 40);
+  g.fillStyle = RUST; g.fillRect(bx - 70, by + 58, 140, 4);
+  const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+
+  // trama do tecido (relevo)
+  const nc = document.createElement('canvas'); nc.width = nc.height = 128; const n = nc.getContext('2d');
+  n.fillStyle = '#808080'; n.fillRect(0,0,128,128); n.strokeStyle = '#6a6a6a'; n.lineWidth = 2;
+  for(let i=-128;i<256;i+=6){ n.beginPath(); n.moveTo(i,0); n.lineTo(i+128,128); n.stroke(); }
+  const bump = new THREE.CanvasTexture(nc); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(28, 18);
+
+  const fabric = new THREE.MeshPhysicalMaterial({map:tex, bumpMap:bump, bumpScale:.6, roughness:.92, sheen:1, sheenRoughness:.55, sheenColor:'#5e5c5a', side:THREE.DoubleSide});
+  const sleeveTex = tex.clone(); sleeveTex.repeat.set(.12, .25); sleeveTex.offset.set(.44, .3); sleeveTex.needsUpdate = true;
+  const sleeveMat = fabric.clone(); sleeveMat.map = sleeveTex;
+  const ribMat = new THREE.MeshPhysicalMaterial({color:'#2e2c2a', roughness:.95, sheen:1, sheenRoughness:.6, sheenColor:'#6b6864'});
+
+  // ---------- corpo da camiseta (superfície paramétrica) ----------
+  const HB = 2.75, A = .9, BB = .36, RN = .26, SU = 140, SV = 70;
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a)/(b - a))); return t*t*(3 - 2*t); };
+  function bodyPoint(u, v, out){
+    const th = u*Math.PI*2, c = Math.cos(th), s = Math.sin(th);
+    const a = A + .04*(1 - v);
+    const x = -a*c;
+    const top = sm(.8, 1, v);
+    const bTop = Math.abs(x) < RN ? Math.max(.02, Math.sqrt(RN*RN - x*x)*.78) : .02;
+    const b = BB*(1 - top) + bTop*top + .03*Math.sin(v*Math.PI)*(1 - top);
+    let y = -HB/2 + v*HB - .3*Math.pow(Math.abs(x)/a, 1.4)*sm(.55, 1, v);
+    if(s > 0 && Math.abs(x) < RN) y -= .15*(1 - (x/RN)**2)*top*s;   // decote da frente mais baixo
+    return out.set(x, y, b*s);
+  }
+  const bodyGeo = new THREE.BufferGeometry();
+  const bpos = new Float32Array((SU+1)*(SV+1)*3), buv = new Float32Array((SU+1)*(SV+1)*2), bidx = [];
+  const tmp = new THREE.Vector3();
+  for(let j=0;j<=SV;j++) for(let i=0;i<=SU;i++){ const k = j*(SU+1)+i; bodyPoint(i/SU, j/SV, tmp); bpos.set([tmp.x,tmp.y,tmp.z], k*3); buv.set([i/SU, j/SV], k*2); }
+  for(let j=0;j<SV;j++) for(let i=0;i<SU;i++){ const a=j*(SU+1)+i, b=a+1, c=a+SU+1, d=c+1; bidx.push(a,c,b, b,c,d); }
+  bodyGeo.setAttribute('position', new THREE.BufferAttribute(bpos, 3)); bodyGeo.setAttribute('uv', new THREE.BufferAttribute(buv, 2)); bodyGeo.setIndex(bidx);
+  const bodyBase = bpos.slice();
+  bodyGeo.computeVertexNormals();
+  const body = new THREE.Mesh(bodyGeo, fabric);
+
+  // ---------- mangas ----------
+  function sleeve(k){
+    const geo = new THREE.BufferGeometry(); const SA = 48, SL = 16, L = .78;
+    const p0 = new THREE.Vector3(k*.62, HB/2 - .48, 0), d = new THREE.Vector3(k*.78, -.62, 0).normalize();
+    const n1 = new THREE.Vector3(0, 0, 1), n2 = new THREE.Vector3().crossVectors(d, n1).normalize();
+    const pos = [], uv = [], idx = [];
+    for(let j=0;j<=SL;j++){ const t=j/SL, r = .34 - .07*t; for(let i=0;i<=SA;i++){ const f=i/SA*Math.PI*2; const q = p0.clone().addScaledVector(d, t*L).addScaledVector(n2, Math.cos(f)*r).addScaledVector(n1, Math.sin(f)*r*.82); pos.push(q.x,q.y,q.z); uv.push(i/SA, t); } }
+    for(let j=0;j<SL;j++) for(let i=0;i<SA;i++){ const a=j*(SA+1)+i, b=a+1, c=a+SA+1, e=c+1; idx.push(a,c,b, b,c,e); }
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, sleeveMat);
+    const cuffC = p0.clone().addScaledVector(d, L);
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(.27, .02, 10, 48), ribMat);
+    cuff.position.copy(cuffC); cuff.lookAt(cuffC.clone().add(d)); cuff.scale.set(1, .82, 1);
+    const g2 = new THREE.Group(); g2.add(m, cuff); return g2;
+  }
+
+  // ---------- gola canelada ----------
+  const neck = [];
+  for(let i=0;i<64;i++){ const f = i/64*Math.PI*2, x = RN*.98*Math.cos(f), front = Math.sin(f) > 0;
+    const y = HB/2 - .3*Math.pow(Math.abs(x)/A, 1.4) - (front ? .15*(1 - (x/RN)**2) : 0) + .015;
+    neck.push(new THREE.Vector3(x, y, Math.sin(f)*Math.max(.02, Math.sqrt(Math.max(0, RN*RN - x*x))*.78)*1.02)); }
+  const collar = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(neck, true), 128, .045, 12, true), ribMat);
+
+  const tee = new THREE.Group(); tee.add(body, sleeve(1), sleeve(-1), collar);
+  const rig = new THREE.Group(); rig.add(tee); scene.add(rig);
+
+  // ---------- interação: gira 360°, arrasto com inércia, toque dá um giro ----------
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const ptr = {x:0, y:0, tx:0, ty:0};
+  const drag = {down:false, active:false, sx:0, sy:0, lx:0, vel:0};
+  let animate = window.__motion ? window.__motion() : true, visible = true, rot = -.5, sm2 = 0, time = 0;
+  const VIEWS = ['Frente', '3/4 frente', 'Lateral', '3/4 costas', 'Costas', '3/4 costas', 'Lateral', '3/4 frente'];
+  let lastView = '';
+  function setView(){
+    const a = ((rig.rotation.y % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+    const v = VIEWS[Math.round(a/(Math.PI/4)) % 8];
+    if(v !== lastView && viewEl){ viewEl.textContent = v; lastView = v; }
+  }
+  function overStage(e){ const r = canvas.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
   addEventListener('pointermove', e => {
     if(!animate || !visible) return;
+    if(fine){ const r = canvas.getBoundingClientRect(); ptr.tx = ((e.clientX - r.left)/r.width)*2 - 1; ptr.ty = ((e.clientY - r.top)/r.height)*2 - 1; }
     if(drag.down){
       const tx = e.clientX - drag.sx, ty = e.clientY - drag.sy;
       if(!drag.active && Math.abs(tx) > 8 && Math.abs(tx) > Math.abs(ty)) drag.active = true;
-      if(drag.active){ const d = (e.clientX - drag.lx)*.008; drag.rot += d; drag.vel = d*60; }
+      if(drag.active){ const d = (e.clientX - drag.lx)*.01; rot += d; drag.vel = d*60; }
       drag.lx = e.clientX;
     }
-    if(fine){ const h = hit(e); ptr.on = !!h; if(h){ ptr.tx = h.x; ptr.ty = h.y; } document.documentElement.classList.toggle('scene-hover', !!h); }
   }, {passive:true});
   addEventListener('pointerdown', e => {
-    if(!animate || e.target.closest('a,button,input,[role=dialog]')) return;
-    const r = canvas.getBoundingClientRect(); if(e.clientY > r.bottom || e.clientY < r.top) return;
-    const h = hit(e); if(!h && !(e.target === canvas || stage.contains(e.target) || e.target.closest('.hero'))) return;
+    if(!animate || e.target.closest('a,button,input,[role=dialog]') || !e.target.closest('.hero') || !overStage(e)) return;
     Object.assign(drag, {down:true, active:false, sx:e.clientX, sy:e.clientY, lx:e.clientX, vel:0});
   }, {passive:true});
-  addEventListener('pointerup', e => {
-    if(!drag.down) return; drag.down = false;
-    if(!drag.active){ const h = hit(e); if(h){ pulse.x = h.x; pulse.y = h.y; pulse.t = 0; } }
-    drag.active = false;
-  }, {passive:true});
+  addEventListener('pointerup', () => { if(!drag.down) return; if(!drag.active) drag.vel += 7; drag.down = drag.active = false; }, {passive:true});
   addEventListener('pointercancel', () => { drag.down = drag.active = false; });
-  document.head.insertAdjacentHTML('beforeend', '<style>.scene-hover .hero{cursor:grab}</style>');
+  document.head.insertAdjacentHTML('beforeend', '<style>.hero{cursor:grab}.hero a,.hero button{cursor:pointer}</style>');
 
   function layout(){
     const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
     const vh = 2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), vw = vh*camera.aspect;
-    // altura total do conjunto (gancho ao barrado) ≈ 3.3; topo do gancho em y = TOP + .46
-    const TH = H + .5, HT = TOP + .46;
-    if(w > 760){ const s = Math.min(vh*.66/TH, vw*.3/W); rig.scale.setScalar(s); rig.position.set(vw*.5 - (W*.5 + .1)*s - vw*.04, vh*.5 - vh*.17 - HT*s, 0); }
-    else { const s = Math.min(vw*.8/W, vh*.46/TH); rig.scale.setScalar(s); rig.position.set(0, vh*.5 - vh*.12 - HT*s, 0); }
+    const TW3 = 3.1, TH3 = 2.95; // largura com mangas, altura com gola
+    if(w > 760){ const s = Math.min(vh*.64/TH3, vw*.28/TW3); rig.scale.setScalar(s); rig.position.set(vw*.5 - (TW3*.5)*s - vw*.05, .05 - vh*.02, 0); }
+    else { const s = Math.min(vw*.8/TW3, vh*.42/TH3); rig.scale.setScalar(s); rig.position.set(0, vh*.5 - vh*.13 - TH3*.55*s, 0); }
   }
   new ResizeObserver(layout).observe(stage); layout();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
 
-  const pos = geo.attributes.position;
-  let time = 1.2, slow = 0, lowQ = false;
-  function deform(dt){
-    const top = H/2, amp = 1 + sm*1.4;
-    ptr.push += ((ptr.on ? 1 : 0) - ptr.push) * Math.min(1, dt*4);
-    ptr.x += (ptr.tx - ptr.x) * Math.min(1, dt*6); ptr.y += (ptr.ty - ptr.y) * Math.min(1, dt*6);
-    pulse.t += dt;
-    const a = pos.array;
-    for(let i=0; i<a.length; i+=3){
-      const x = base[i], y = base[i+1], w = (top - y)/H, w2 = w*w;
-      let z = (Math.sin(x*2.1 + time*1.1)*.16 + Math.sin(y*1.6 - time*.8 + x*.9)*.11)*w*amp
-            + Math.sin(x*3.1 + Math.sin(y*.9 + time*.5)*.6)*.09*(.3 + .7*w)   // dobras do caimento
-            + Math.sin(x*9.0 + 1.3)*.05*(1 - w)*(1 - w); // pregas junto ao cabide
-      const dx = x - ptr.x, dy = y - ptr.y;
-      z -= Math.exp(-(dx*dx + dy*dy)/.45) * ptr.push * .42 * (.25 + w);
-      if(pulse.t < 3){ const d = Math.hypot(x - pulse.x, y - pulse.y), f = pulse.t*1.6 - d; if(f > 0) z += Math.sin(f*7)*Math.exp(-f*1.3)*Math.exp(-pulse.t*1.1)*.28*(.2 + w); }
-      a[i] = x + Math.sin(y*1.3 + time*.9)*.05*w2*amp;
-      a[i+2] = z;
+  const P = bodyGeo.attributes.position;
+  function sway(){
+    const a = P.array;
+    for(let i=0;i<a.length;i+=3){
+      const y = bodyBase[i+1], w = Math.max(0, (HB/2 - y)/HB);
+      a[i] = bodyBase[i] + Math.sin(y*2.2 + time*1.3)*.012*w;
+      a[i+2] = bodyBase[i+2] + Math.sin(bodyBase[i]*3 + time*1.1)*.03*w*w;
     }
-    pos.needsUpdate = true; geo.computeVertexNormals();
+    P.needsUpdate = true; bodyGeo.computeVertexNormals();
   }
   function frame(dt){
-    const hero = stage.parentElement; scrollP = Math.min(1, Math.max(0, scrollY/(hero.offsetHeight || 1)));
-    sm += (scrollP - sm) * Math.min(1, dt*5);
-    if(!drag.down){ drag.rot += drag.vel*dt; drag.vel *= Math.exp(-3.5*dt); }
-    drag.cur += (drag.rot - drag.cur) * Math.min(1, dt*8);
-    deform(dt);
-    rig.rotation.y = -.32 + Math.sin(time*.35)*.12 + drag.cur + sm*.9;
-    rig.rotation.x = .04 + sm*.18;
+    const hero = stage.parentElement; const sp = Math.min(1, Math.max(0, scrollY/(hero.offsetHeight || 1)));
+    sm2 += (sp - sm2)*Math.min(1, dt*5);
+    if(!drag.down){ rot += (.32 + drag.vel)*dt; drag.vel *= Math.exp(-2.2*dt); }
+    ptr.x += (ptr.tx - ptr.x)*Math.min(1, dt*4); ptr.y += (ptr.ty - ptr.y)*Math.min(1, dt*4);
+    rig.rotation.y = rot + sm2*2.4 + ptr.x*.25;
+    rig.rotation.x = .06 + ptr.y*.08;
+    tee.position.y = Math.sin(time*1.2)*.04;
+    sway(); setView();
     renderer.render(scene, camera);
   }
-  let last = performance.now();
+  let last = performance.now(), slow = 0, lowQ = false;
   renderer.setAnimationLoop(now => {
     const dt = Math.min((now - last)/1000, .05); last = now;
     if(!animate || !visible) return;
     time += dt; frame(dt);
     if(dt > 1/32){ slow += dt; if(slow > 2 && !lowQ){ lowQ = true; renderer.setPixelRatio(1); layout(); } } else slow = Math.max(0, slow - dt*.5);
   });
-  function still(){ ptr.on = false; ptr.push = 0; pulse.t = 9; drag.rot = drag.cur = drag.vel = 0; time = 1.2; sm = 0; deform(.016); rig.rotation.set(.04, -.32 + Math.sin(time*.35)*.12, 0); renderer.render(scene, camera); }
+  function still(){ rot = -.5; drag.vel = 0; ptr.x = ptr.y = ptr.tx = ptr.ty = 0; time = 0; sm2 = 0; rig.rotation.set(.06, -.5, 0); tee.position.y = 0; sway(); setView(); renderer.render(scene, camera); }
   canvas.style.opacity = 0; requestAnimationFrame(() => { canvas.style.opacity = 1; });
-  window.__scene = { setAnimate(v){ animate = v; if(!v){ document.documentElement.classList.remove('scene-hover'); still(); } } };
+  window.__scene = { setAnimate(v){ animate = v; if(!v) still(); } };
   if(!animate) still();
 }
 </script>
