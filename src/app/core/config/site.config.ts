@@ -1127,10 +1127,10 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     sector: 'moda',
     name: 'Loja de roupas autoral',
     segment: 'Escuro e editorial',
-    concept: 'A camiseta da marca em 3D, girando 360°: arraste para ver frente, lateral e costas.',
+    concept: 'A camiseta da marca em fotos de produto que giram 360°: arraste para ver frente, lateral e costas.',
     description:
       'Loja que vende pelo WhatsApp: coleção com filtro, cor e tamanho, looks prontos com fotos de pessoas, guia de medidas e sacola que monta o pedido e envia pelo WhatsApp.',
-    features: ['Cena 3D própria', 'Sacola com pedido no WhatsApp', 'Looks e guia de medidas', 'Feito para o celular'],
+    features: ['Giro 360° da peça', 'Sacola com pedido no WhatsApp', 'Looks e guia de medidas', 'Feito para o celular'],
     url: '/modelos/loja-roupas/index.html',
     image: '/assets/portfolio/loja-roupas.jpg',
     imageMobile: '/assets/portfolio/loja-roupas-mobile.jpg',

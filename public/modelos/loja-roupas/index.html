@@ -11,7 +11,7 @@
 <style>
 /* VOICE: loja autoral, confiante, editorial — fala de tecido e corte, não de "experiência".
    IDEA: a peça-assinatura da marca girando em 360° — o visitante arrasta e vê todos os ângulos.
-   PICTURE: camiseta 3D grafite estonada com a estampa TRAMA na frente e etiqueta nas costas, iluminado no escuro; peças desenhadas como moldes.
+   PICTURE: fotos da camiseta grafite estonada em 6 ângulos, giradas como num giro de produto, iluminado no escuro; peças desenhadas como moldes.
    COLOUR/TYPE: quase-preto #0c0c0d, linho #f1eee6, um acento limão #d7ff3d só em ação; Archivo expandida + Instrument Serif itálica + mono.
    LAYOUT: hero assimétrico, linhas finas, grade de produtos sem caixas, trilho de looks, sacola lateral. */
 :root{color-scheme:dark;--bg:#0c0c0d;--bg2:#141416;--ink:#f1eee6;--mute:rgba(241,238,230,.62);--line:rgba(241,238,230,.13);--acc:#d7ff3d;--acc-ink:#0c0c0d;--disp:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
@@ -59,9 +59,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px max(5vw,18px) clamp(36px,6vh,72px);overflow:hidden;background:radial-gradient(42% 60% at 74% 46%,#2e2d30 0%,#18181a 45%,var(--bg) 78%)}
 .stage{position:absolute;inset:0;touch-action:pan-y}
-.stage canvas{width:100%;height:100%;display:block;transition:opacity 1.2s}
-.stage .fb{position:absolute;right:8%;top:16%;height:66%;display:none}
-.stage.nogl .fb{display:block}
+.tt{position:absolute;right:max(4vw,18px);top:50%;translate:0 -50%;width:min(36vw,66vh);aspect-ratio:1;perspective:1100px;touch-action:pan-y}
+.tt-rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.tt-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;will-change:opacity,transform;user-select:none;-webkit-user-drag:none;pointer-events:none;filter:drop-shadow(0 0 1px rgba(241,238,230,.18)) drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.tt-rig img:first-child{opacity:1}
+.tt-glow{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(241,238,230,.11),rgba(241,238,230,.03) 60%,transparent)}
+.tt-shadow{position:absolute;left:26%;right:26%;bottom:6%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+@media(max-width:760px){.tt{left:50%;right:auto;top:9svh;translate:-50% 0;width:min(86vw,52svh)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,13,.86) 0%,rgba(12,12,13,.5) 38%,transparent 60%);pointer-events:none}
 .hcopy{position:relative;z-index:2;max-width:860px;touch-action:pan-y}
 .hcopy h1{font-weight:880;font-stretch:118%;font-size:clamp(3.1rem,8.6vw,9.4rem);line-height:.88;letter-spacing:-.045em;margin:.28em 0 .32em}
@@ -76,12 +80,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hint i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:drip 1.8s cubic-bezier(.7,0,.3,1) infinite}
 @keyframes drip{from{translate:0 -100%}to{translate:0 100%}}
 @media(max-width:900px){.facts{display:none}}
-@media(max-width:760px){.hero{padding-top:62svh;background:radial-gradient(70% 40% at 50% 28%,#2e2d30 0%,#18181a 50%,var(--bg) 85%)}.hero::after{background:linear-gradient(0deg,rgba(12,12,13,.96) 0%,rgba(12,12,13,.75) 38%,transparent 56%)}.stage{height:100svh;bottom:auto}.hint{display:none}.stage .fb{right:50%;translate:50% 0;top:10%;height:48%}}
+@media(max-width:760px){.hero{padding-top:62svh;background:radial-gradient(70% 40% at 50% 28%,#2e2d30 0%,#18181a 50%,var(--bg) 85%)}.hero::after{background:linear-gradient(0deg,rgba(12,12,13,.96) 0%,rgba(12,12,13,.75) 38%,transparent 56%)}.stage{height:100svh;bottom:auto}.hint{display:none}}
 </style>
 <section class="hero" id="topo">
-  <div class="stage" id="stage" aria-hidden="true">
-    <canvas id="gl"></canvas>
-    <svg class="fb" viewBox="0 0 200 200"><path d="M76 24 Q100 44 124 24 L172 40 L199 88 L174 104 L160 84 L162 196 Q100 200 38 196 L40 84 L26 104 L1 88 L28 40 Z" fill="#3a3836"/><path d="M76 24 Q100 44 124 24" fill="none" stroke="#2e2c2a" stroke-width="5"/><text x="100" y="104" text-anchor="middle" font-family="Archivo, Arial Black, sans-serif" font-weight="900" font-size="30" fill="#e6dcc6">TRAMA</text><path d="M62 74h76M62 116h76" stroke="#b4643c" stroke-width="3"/></svg>
+  <div class="stage" id="stage">
+    <div class="tt" id="tt" role="img" aria-label="Camiseta TRAMA grafite estonada girando: frente com a estampa TRAMA, laterais e costas com etiqueta"><span class="tt-glow"></span><div class="tt-rig" id="ttRig"><img src="img/tee/frente.webp" alt="" decoding="async" draggable="false"><img src="img/tee/tres-quartos-frente.webp" alt="" decoding="async" draggable="false"><img src="img/tee/lateral-esq.webp" alt="" decoding="async" draggable="false"><img src="img/tee/tres-quartos-costas.webp" alt="" decoding="async" draggable="false"><img src="img/tee/costas.webp" alt="" decoding="async" draggable="false"><img src="img/tee/lateral-dir.webp" alt="" decoding="async" draggable="false"></div><span class="tt-shadow"></span></div>
   </div>
   <div class="hcopy">
     <span class="lbl">Drop 07 · Verão 2027 · Feito em Brasília</span>
@@ -339,7 +342,6 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <script src="../_vendor/gsap.min.js"></script>
 <script src="../_vendor/ScrollTrigger.min.js"></script>
 <script src="../_vendor/lenis.min.js"></script>
-<script type="importmap">{"imports":{"three":"../_vendor/three/three.module.js","three/addons/":"../_vendor/three/addons/"}}</script>
 
 <script>
 {
@@ -578,200 +580,73 @@ if(fine) addEventListener('pointermove', e => { const r=mag.getBoundingClientRec
 }
 </script>
 
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/RoomEnvironment.js';
-
-const stage = document.getElementById('stage'), canvas = document.getElementById('gl');
-const viewEl = document.getElementById('view');
-let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
-catch(e) { stage.classList.add('nogl'); canvas.remove(); }
-
-if(renderer){
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-  scene.environmentIntensity = .5;
-  const camera = new THREE.PerspectiveCamera(30, 1, .1, 50); camera.position.set(0, .12, 8); camera.lookAt(0, 0, 0);
-
-  const key = new THREE.DirectionalLight('#fff3e6', 2.6); key.position.set(-3, 3.5, 4.5); scene.add(key);
-  const rim = new THREE.DirectionalLight('#ffffff', 3.2); rim.position.set(3.5, 2, -4); scene.add(rim);
-  const rim2 = new THREE.DirectionalLight('#d7ff3d', .35); rim2.position.set(-4, -.5, -3); scene.add(rim2);
-  scene.add(new THREE.AmbientLight('#ffffff', .35));
-
-  // ---------- estampa: algodão estonado grafite + TRAMA na frente, etiqueta nas costas ----------
-  try { await Promise.race([document.fonts.load('900 120px Archivo'), new Promise(r => setTimeout(r, 1500))]); } catch(e) {}
-  const TW = 2048, TH = 1024;
-  const tc = document.createElement('canvas'); tc.width = TW; tc.height = TH; const g = tc.getContext('2d');
-  g.fillStyle = '#2b2a29'; g.fillRect(0, 0, TW, TH);
-  const rnd = (a, b) => a + Math.random()*(b - a);
-  for(let i=0;i<70;i++){ const x=rnd(0,TW), y=rnd(0,TH), r=rnd(80,260), gr=g.createRadialGradient(x,y,0,x,y,r); const l=Math.random()<.5; gr.addColorStop(0, l?'rgba(255,255,255,.05)':'rgba(0,0,0,.09)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(x-r,y-r,2*r,2*r); }
-  for(let i=0;i<500;i++){ g.fillStyle = `rgba(255,255,255,${rnd(.004,.02)})`; g.fillRect(rnd(0,TW), 0, rnd(1,4), TH); }
-  for(let i=0;i<26000;i++){ g.fillStyle = Math.random()<.5 ? `rgba(255,255,255,${rnd(0,.05)})` : `rgba(0,0,0,${rnd(0,.08)})`; g.fillRect(rnd(0,TW), rnd(0,TH), 2, 2); }
-  // barra e costura
-  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, TH - 46, TW, 46);
-  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 2; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(0, TH - 40); g.lineTo(TW, TH - 40); g.stroke(); g.setLineDash([]);
-  const CREAM = '#e6dcc6', RUST = '#b4643c';
-  function band(cx, y, w){
-    g.fillStyle = RUST; g.fillRect(cx - w/2, y, w, 7); g.fillRect(cx - w/2, y + 34, w, 7);
-    g.strokeStyle = CREAM; g.lineWidth = 6;
-    for(let x = cx - w/2 + 14; x < cx + w/2 - 10; x += 34){ g.beginPath(); g.moveTo(x, y + 12); g.lineTo(x + 18, y + 30); g.moveTo(x + 18, y + 12); g.lineTo(x, y + 30); g.stroke(); }
-  }
-  // frente (u = .25)
-  const fx = TW*.25, fy = TH*.33;
-  band(fx, fy - 84, 470);
-  g.fillStyle = CREAM; g.font = '900 128px Archivo, "Arial Black", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.save(); g.translate(fx, fy + 22); g.scale(1.1, 1); g.fillText('TRAMA', 0, 0); g.restore();
-  band(fx, fy + 92, 470);
-  g.save(); g.beginPath(); g.rect(fx - 250, fy - 90, 500, 230); g.clip();
-  g.globalCompositeOperation = 'source-atop';
-  for(let i=0;i<9000;i++){ g.fillStyle = `rgba(47,46,44,${rnd(.25,.9)})`; g.fillRect(fx - 250 + rnd(0,500), fy - 90 + rnd(0,230), rnd(1,4), rnd(1,3)); }
-  g.restore();
-  // costas (u = .75): etiqueta pequena perto da gola
-  const bx = TW*.75, by = TH*.13;
-  g.fillStyle = CREAM; g.font = '900 52px Archivo, "Arial Black", sans-serif'; g.fillText('TRAMA', bx, by);
-  g.font = '500 16px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(230,220,198,.75)'; g.fillText('ROUPA DE AUTOR · DROP 07', bx, by + 40);
-  g.fillStyle = RUST; g.fillRect(bx - 70, by + 58, 140, 4);
-  const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-
-  // trama do tecido (relevo)
-  const nc = document.createElement('canvas'); nc.width = nc.height = 128; const n = nc.getContext('2d');
-  n.fillStyle = '#808080'; n.fillRect(0,0,128,128); n.strokeStyle = '#6a6a6a'; n.lineWidth = 2;
-  for(let i=-128;i<256;i+=6){ n.beginPath(); n.moveTo(i,0); n.lineTo(i+128,128); n.stroke(); }
-  const bump = new THREE.CanvasTexture(nc); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(28, 18);
-
-  const fabric = new THREE.MeshPhysicalMaterial({map:tex, bumpMap:bump, bumpScale:.6, roughness:.92, sheen:1, sheenRoughness:.55, sheenColor:'#5e5c5a', side:THREE.DoubleSide});
-  const sleeveTex = tex.clone(); sleeveTex.repeat.set(.12, .25); sleeveTex.offset.set(.44, .3); sleeveTex.needsUpdate = true;
-  const sleeveMat = fabric.clone(); sleeveMat.map = sleeveTex;
-  const ribMat = new THREE.MeshPhysicalMaterial({color:'#2e2c2a', roughness:.95, sheen:1, sheenRoughness:.6, sheenColor:'#6b6864'});
-
-  // ---------- corpo da camiseta (superfície paramétrica) ----------
-  const HB = 2.75, A = .9, BB = .36, RN = .26, SU = 140, SV = 70;
-  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a)/(b - a))); return t*t*(3 - 2*t); };
-  function bodyPoint(u, v, out){
-    const th = u*Math.PI*2, c = Math.cos(th), s = Math.sin(th);
-    const a = A + .04*(1 - v);
-    const x = -a*c;
-    const top = sm(.8, 1, v);
-    const bTop = Math.abs(x) < RN ? Math.max(.02, Math.sqrt(RN*RN - x*x)*.78) : .02;
-    const b = BB*(1 - top) + bTop*top + .03*Math.sin(v*Math.PI)*(1 - top);
-    let y = -HB/2 + v*HB - .3*Math.pow(Math.abs(x)/a, 1.4)*sm(.55, 1, v);
-    if(s > 0 && Math.abs(x) < RN) y -= .15*(1 - (x/RN)**2)*top*s;   // decote da frente mais baixo
-    return out.set(x, y, b*s);
-  }
-  const bodyGeo = new THREE.BufferGeometry();
-  const bpos = new Float32Array((SU+1)*(SV+1)*3), buv = new Float32Array((SU+1)*(SV+1)*2), bidx = [];
-  const tmp = new THREE.Vector3();
-  for(let j=0;j<=SV;j++) for(let i=0;i<=SU;i++){ const k = j*(SU+1)+i; bodyPoint(i/SU, j/SV, tmp); bpos.set([tmp.x,tmp.y,tmp.z], k*3); buv.set([i/SU, j/SV], k*2); }
-  for(let j=0;j<SV;j++) for(let i=0;i<SU;i++){ const a=j*(SU+1)+i, b=a+1, c=a+SU+1, d=c+1; bidx.push(a,c,b, b,c,d); }
-  bodyGeo.setAttribute('position', new THREE.BufferAttribute(bpos, 3)); bodyGeo.setAttribute('uv', new THREE.BufferAttribute(buv, 2)); bodyGeo.setIndex(bidx);
-  const bodyBase = bpos.slice();
-  bodyGeo.computeVertexNormals();
-  const body = new THREE.Mesh(bodyGeo, fabric);
-
-  // ---------- mangas ----------
-  function sleeve(k){
-    const geo = new THREE.BufferGeometry(); const SA = 48, SL = 16, L = .78;
-    const p0 = new THREE.Vector3(k*.62, HB/2 - .48, 0), d = new THREE.Vector3(k*.78, -.62, 0).normalize();
-    const n1 = new THREE.Vector3(0, 0, 1), n2 = new THREE.Vector3().crossVectors(d, n1).normalize();
-    const pos = [], uv = [], idx = [];
-    for(let j=0;j<=SL;j++){ const t=j/SL, r = .34 - .07*t; for(let i=0;i<=SA;i++){ const f=i/SA*Math.PI*2; const q = p0.clone().addScaledVector(d, t*L).addScaledVector(n2, Math.cos(f)*r).addScaledVector(n1, Math.sin(f)*r*.82); pos.push(q.x,q.y,q.z); uv.push(i/SA, t); } }
-    for(let j=0;j<SL;j++) for(let i=0;i<SA;i++){ const a=j*(SA+1)+i, b=a+1, c=a+SA+1, e=c+1; idx.push(a,c,b, b,c,e); }
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, sleeveMat);
-    const cuffC = p0.clone().addScaledVector(d, L);
-    const cuff = new THREE.Mesh(new THREE.TorusGeometry(.27, .02, 10, 48), ribMat);
-    cuff.position.copy(cuffC); cuff.lookAt(cuffC.clone().add(d)); cuff.scale.set(1, .82, 1);
-    const g2 = new THREE.Group(); g2.add(m, cuff); return g2;
-  }
-
-  // ---------- gola canelada ----------
-  const neck = [];
-  for(let i=0;i<64;i++){ const f = i/64*Math.PI*2, x = RN*.98*Math.cos(f), front = Math.sin(f) > 0;
-    const y = HB/2 - .3*Math.pow(Math.abs(x)/A, 1.4) - (front ? .15*(1 - (x/RN)**2) : 0) + .015;
-    neck.push(new THREE.Vector3(x, y, Math.sin(f)*Math.max(.02, Math.sqrt(Math.max(0, RN*RN - x*x))*.78)*1.02)); }
-  const collar = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(neck, true), 128, .045, 12, true), ribMat);
-
-  const tee = new THREE.Group(); tee.add(body, sleeve(1), sleeve(-1), collar);
-  const rig = new THREE.Group(); rig.add(tee); scene.add(rig);
-
-  // ---------- interação: gira 360°, arrasto com inércia, toque dá um giro ----------
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const ptr = {x:0, y:0, tx:0, ty:0};
-  const drag = {down:false, active:false, sx:0, sy:0, lx:0, vel:0};
-  let animate = window.__motion ? window.__motion() : true, visible = true, rot = -.5, sm2 = 0, time = 0;
-  const VIEWS = ['Frente', '3/4 frente', 'Lateral', '3/4 costas', 'Costas', '3/4 costas', 'Lateral', '3/4 frente'];
-  let lastView = '';
-  function setView(){
-    const a = ((rig.rotation.y % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
-    const v = VIEWS[Math.round(a/(Math.PI/4)) % 8];
-    if(v !== lastView && viewEl){ viewEl.textContent = v; lastView = v; }
-  }
-  function overStage(e){ const r = canvas.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
-  addEventListener('pointermove', e => {
-    if(!animate || !visible) return;
-    if(fine){ const r = canvas.getBoundingClientRect(); ptr.tx = ((e.clientX - r.left)/r.width)*2 - 1; ptr.ty = ((e.clientY - r.top)/r.height)*2 - 1; }
-    if(drag.down){
-      const tx = e.clientX - drag.sx, ty = e.clientY - drag.sy;
-      if(!drag.active && Math.abs(tx) > 8 && Math.abs(tx) > Math.abs(ty)) drag.active = true;
-      if(drag.active){ const d = (e.clientX - drag.lx)*.01; rot += d; drag.vel = d*60; }
-      drag.lx = e.clientX;
-    }
-  }, {passive:true});
-  addEventListener('pointerdown', e => {
-    if(!animate || e.target.closest('a,button,input,[role=dialog]') || !e.target.closest('.hero') || !overStage(e)) return;
-    Object.assign(drag, {down:true, active:false, sx:e.clientX, sy:e.clientY, lx:e.clientX, vel:0});
-  }, {passive:true});
-  addEventListener('pointerup', () => { if(!drag.down) return; if(!drag.active) drag.vel += 7; drag.down = drag.active = false; }, {passive:true});
-  addEventListener('pointercancel', () => { drag.down = drag.active = false; });
-  document.head.insertAdjacentHTML('beforeend', '<style>.hero{cursor:grab}.hero a,.hero button{cursor:pointer}</style>');
-
-  function layout(){
-    const w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
-    const vh = 2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)), vw = vh*camera.aspect;
-    const TW3 = 3.1, TH3 = 2.95; // largura com mangas, altura com gola
-    if(w > 760){ const s = Math.min(vh*.64/TH3, vw*.28/TW3); rig.scale.setScalar(s); rig.position.set(vw*.5 - (TW3*.5)*s - vw*.05, .05 - vh*.02, 0); }
-    else { const s = Math.min(vw*.8/TW3, vh*.42/TH3); rig.scale.setScalar(s); rig.position.set(0, vh*.5 - vh*.13 - TH3*.55*s, 0); }
-  }
-  new ResizeObserver(layout).observe(stage); layout();
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
-
-  const P = bodyGeo.attributes.position;
-  function sway(){
-    const a = P.array;
-    for(let i=0;i<a.length;i+=3){
-      const y = bodyBase[i+1], w = Math.max(0, (HB/2 - y)/HB);
-      a[i] = bodyBase[i] + Math.sin(y*2.2 + time*1.3)*.012*w;
-      a[i+2] = bodyBase[i+2] + Math.sin(bodyBase[i]*3 + time*1.1)*.03*w*w;
-    }
-    P.needsUpdate = true; bodyGeo.computeVertexNormals();
-  }
-  function frame(dt){
-    const hero = stage.parentElement; const sp = Math.min(1, Math.max(0, scrollY/(hero.offsetHeight || 1)));
-    sm2 += (sp - sm2)*Math.min(1, dt*5);
-    if(!drag.down){ rot += (.32 + drag.vel)*dt; drag.vel *= Math.exp(-2.2*dt); }
-    ptr.x += (ptr.tx - ptr.x)*Math.min(1, dt*4); ptr.y += (ptr.ty - ptr.y)*Math.min(1, dt*4);
-    rig.rotation.y = rot + sm2*2.4 + ptr.x*.25;
-    rig.rotation.x = .06 + ptr.y*.08;
-    tee.position.y = Math.sin(time*1.2)*.04;
-    sway(); setView();
-    renderer.render(scene, camera);
-  }
-  let last = performance.now(), slow = 0, lowQ = false;
-  renderer.setAnimationLoop(now => {
-    const dt = Math.min((now - last)/1000, .05); last = now;
-    if(!animate || !visible) return;
-    time += dt; frame(dt);
-    if(dt > 1/32){ slow += dt; if(slow > 2 && !lowQ){ lowQ = true; renderer.setPixelRatio(1); layout(); } } else slow = Math.max(0, slow - dt*.5);
+<script>
+{
+/* ===== Camiseta 360°: giro entre as 6 vistas fotográficas ===== */
+const stage = document.getElementById('stage'), tt = document.getElementById('tt'), rig = document.getElementById('ttRig');
+const imgs = [...rig.querySelectorAll('img')], viewEl = document.getElementById('view');
+const ANG = [0, 45, 90, 135, 180, 270], NAMES = ['Frente', '3/4 frente', 'Lateral', '3/4 costas', 'Costas', 'Lateral'];
+let ang = 0, vel = 0, target = null, hold = -1.2, visible = true, time = 0;
+let animate = window.__motion ? window.__motion() : true;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const ptr = {x:0, y:0, tx:0, ty:0}, drag = {down:false, active:false, sx:0, sy:0, lx:0, lt:0, v:0};
+const norm = a => ((a % 360) + 360) % 360;
+function seg(a){ a = norm(a); let i = 0; while(i < ANG.length - 1 && a >= ANG[i+1]) i++; const a1 = i < ANG.length - 1 ? ANG[i+1] : 360; return [i, (i + 1) % ANG.length, (a - ANG[i])/(a1 - ANG[i])]; }
+function nearest(a){ let best = 0, bd = 1e9; [...ANG, 360].forEach(v => { const d = Math.abs(norm(a) - v); if(d < bd){ bd = d; best = v; } }); return ang - norm(ang) + best; }
+function render(){
+  const [i, j, f] = seg(ang), e = f*f*(3 - 2*f);
+  imgs.forEach((im, k) => {
+    let o = 0, sx = 1, tx = 0, z = 0;
+    if(k === i){ o = e < .55 ? 1 : 1 - (e - .55)/.45; sx = 1 - .16*e; tx = -7*e; z = 1; }
+    if(k === j){ o = Math.min(1, e/.55); sx = .84 + .16*e; tx = 7*(1 - e); z = 2; }
+    im.style.opacity = o; im.style.zIndex = z; im.style.transform = o ? `translateX(${tx}%) scaleX(${sx})` : 'none';
   });
-  function still(){ rot = -.5; drag.vel = 0; ptr.x = ptr.y = ptr.tx = ptr.ty = 0; time = 0; sm2 = 0; rig.rotation.set(.06, -.5, 0); tee.position.y = 0; sway(); setView(); renderer.render(scene, camera); }
-  canvas.style.opacity = 0; requestAnimationFrame(() => { canvas.style.opacity = 1; });
-  window.__scene = { setAnimate(v){ animate = v; if(!v) still(); } };
-  if(!animate) still();
+  const n = NAMES[e < .5 ? i : j]; if(viewEl && viewEl.textContent !== n) viewEl.textContent = n;
+}
+function over(e){ const r = tt.getBoundingClientRect(), p = 40; return e.clientX > r.left - p && e.clientX < r.right + p && e.clientY > r.top - p && e.clientY < r.bottom + p; }
+addEventListener('pointermove', e => {
+  if(!animate || !visible) return;
+  if(fine){ const r = tt.getBoundingClientRect(); ptr.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width/2))/(r.width))); ptr.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height/2))/(r.height))); }
+  if(!drag.down) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if(!drag.active && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){ drag.active = true; target = null; }
+  if(drag.active){ const now = performance.now(), d = -(e.clientX - drag.lx)*.45; ang += d; drag.v = d/Math.max(.008, (now - drag.lt)/1000); drag.lt = now; }
+  drag.lx = e.clientX;
+}, {passive:true});
+addEventListener('pointerdown', e => {
+  if(!animate || e.target.closest('a,button,input,[role=dialog]') || !e.target.closest('.hero') || !over(e)) return;
+  Object.assign(drag, {down:true, active:false, sx:e.clientX, sy:e.clientY, lx:e.clientX, lt:performance.now(), v:0});
+}, {passive:true});
+addEventListener('pointerup', () => {
+  if(!drag.down) return;
+  if(drag.active){ vel = Math.max(-900, Math.min(900, drag.v)); }
+  else { const [i] = seg(ang + 1); target = ang - norm(ang) + (i < ANG.length - 1 ? ANG[i+1] : 360); }
+  drag.down = drag.active = false; hold = 0;
+}, {passive:true});
+addEventListener('pointercancel', () => { drag.down = drag.active = false; });
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+let last = performance.now();
+(function loop(now){
+  const dt = Math.min((now - last)/1000, .05); last = now;
+  if(animate && visible){
+    time += dt;
+    if(!drag.down){
+      if(Math.abs(vel) > 25){ ang += vel*dt; vel *= Math.exp(-3.5*dt); if(Math.abs(vel) <= 25){ vel = 0; target = nearest(ang); } }
+      else if(target !== null){
+        const d = target - ang, st = Math.min(Math.abs(d), (70 + Math.abs(d)*2.2)*dt);
+        ang += Math.sign(d)*st; if(Math.abs(target - ang) < .05){ ang = norm(target); target = null; hold = 0; }
+      } else { hold += dt; if(hold > 1.3){ const [i] = seg(ang + .01); target = ang - norm(ang) + (i < ANG.length - 1 ? ANG[i+1] : 360); } }
+    }
+    ptr.x += (ptr.tx - ptr.x)*Math.min(1, dt*5); ptr.y += (ptr.ty - ptr.y)*Math.min(1, dt*5);
+    const sp = Math.min(1, scrollY/(stage.parentElement.offsetHeight || 1));
+    rig.style.transform = `translateY(${Math.sin(time*1.3)*6 - sp*40}px) rotateY(${ptr.x*8}deg) rotateX(${-ptr.y*5}deg)`;
+    render();
+  }
+  requestAnimationFrame(loop);
+})(performance.now());
+render();
+window.__scene = { setAnimate(v){ animate = v; if(!v){ ang = 0; vel = 0; target = null; rig.style.transform = 'none'; render(); } } };
+if(!animate) window.__scene.setAnimate(false);
 }
 </script>
 </body>
