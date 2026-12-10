@@ -40,3 +40,19 @@
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
+
+# Segurança (mesmos cabeçalhos do vercel.json):
+# - nosniff: o navegador não "adivinha" tipo de arquivo;
+# - SAMEORIGIN / frame-ancestors: outro site não consegue embutir o seu num iframe (clickjacking);
+# - Referrer-Policy: não vaza a URL completa (ex.: /crm/...) para sites externos;
+# - Permissions-Policy: câmera, microfone, localização e pagamento ficam desligados;
+# - CSP mínima: bloqueia <base> e plugins injetados. Não restringe scripts, estilos ou imagens,
+#   então não muda nada do visual nem das cenas 3D.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
