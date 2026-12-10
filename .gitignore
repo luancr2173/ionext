@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Arquivos temporários gerados pelos scripts de teste
+/public/temp-frame.html
+/public/test-scroll-pos.html
