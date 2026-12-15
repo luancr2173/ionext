@@ -30,13 +30,13 @@ interface RecordDraft {
 
     @if (records().length) {
       <div class="table-wrap">
-        <table class="table">
+        <table class="table table-stack">
           <thead><tr><th>Nome</th>@for (f of listFields(); track f.id) { <th>{{ f.rotulo }}</th> }</tr></thead>
           <tbody>
             @for (r of records(); track r.id) {
               <tr (click)="open(r)" tabindex="0" (keydown.enter)="open(r)">
                 <td><strong>{{ r.titulo }}</strong></td>
-                @for (f of listFields(); track f.id) { <td>{{ fmt(f, r.custom[f.chave]) }}</td> }
+                @for (f of listFields(); track f.id) { <td [attr.data-label]="f.rotulo">{{ fmt(f, r.custom[f.chave]) }}</td> }
               </tr>
             }
           </tbody>

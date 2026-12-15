@@ -11,7 +11,7 @@ import { formatCustom } from '../shared/dynamic-fields.component';
   template: `
     <div class="page-head">
       <div class="head-text">
-        <span class="mono">{{ labels().funil }}</span>
+        <span class="mono">{{ labels().funil }} · {{ columns().length }} etapas</span>
         <h1>{{ titulo() }}</h1>
       </div>
     </div>
@@ -49,7 +49,18 @@ import { formatCustom } from '../shared/dynamic-fields.component';
     </div>
   `,
   styles: `
-    .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: var(--space-md); overflow-x: auto; padding-bottom: var(--space-md); }
+    .board {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: var(--space-sm);
+      overflow-x: auto; padding-bottom: var(--space-md); scroll-snap-type: x proximity; scrollbar-width: thin;
+      /* sombras nas bordas aparecem só quando há etapas escondidas para aquele lado */
+      background:
+        linear-gradient(to right, var(--bg) 30%, transparent) left / 48px 100% no-repeat local,
+        linear-gradient(to left, var(--bg) 30%, transparent) right / 48px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.14), transparent) left / 16px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.14), transparent) right / 16px 100% no-repeat scroll;
+    }
+    .col { scroll-snap-align: start; }
+
     .col { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-sm); border-radius: var(--radius-md); background: var(--bg-alt); min-height: 240px; border: 1px dashed transparent; transition: border-color var(--dur-fast); }
     .col.is-over { border-color: var(--accent); }
     .col-head { display: flex; justify-content: space-between; align-items: center; padding: var(--space-xs); }

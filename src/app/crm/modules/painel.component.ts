@@ -80,6 +80,10 @@ import { formatDateTime } from '../shared/dynamic-fields.component';
   styles: `
     .kpis { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: var(--space-lg); }
     .kpi { display: grid; gap: var(--space-xs); strong { font-size: 32px; font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-tight); } }
+    @media (max-width: 640px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+      .kpi { padding: var(--space-md); align-content: space-between; span { font-size: var(--font-size-body-sm); } strong { font-size: 26px; } }
+    }
     .painel-grid { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
     .stage-bars .pill { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .painel-grid .card { display: grid; gap: var(--space-lg); align-content: start; }

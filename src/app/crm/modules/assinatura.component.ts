@@ -45,7 +45,7 @@ type Estado = 'em_teste' | 'teste_acabou' | 'aguardando' | 'atrasado' | 'cancela
                 }
               </p>
               <ul>
-                @for (r of p.recursos; track r) { <li>{{ r }}</li> }
+                @for (r of p.recursos; track r) { <li><span class="tick" aria-hidden="true"></span>{{ r }}</li> }
               </ul>
               <button class="btn" type="button" [class.btn-primary]="p.slug === currentSlug()"
                 [disabled]="busy() || !isOwner()" (click)="choose(p)">
@@ -68,7 +68,11 @@ type Estado = 'em_teste' | 'teste_acabou' | 'aguardando' | 'atrasado' | 'cancela
     .sub-plan-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
     .price { font-size: var(--font-size-body-sm); color: var(--fg-muted); }
     .price strong { font-size: 22px; color: var(--fg); }
-    ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: var(--font-size-body-sm); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--font-size-body-sm); }
+    li { display: grid; grid-template-columns: 16px 1fr; gap: var(--space-xs); align-items: start; }
+    .tick { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: var(--accent-subtle); position: relative; }
+    .tick::after { content: ''; position: absolute; left: 5px; top: 3px; width: 4px; height: 7px;
+      border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .small { font-size: var(--font-size-body-sm); }
   `,
 })

@@ -105,7 +105,13 @@ interface ActivityDraft {
     .when { font-family: var(--font-mono); font-size: var(--font-size-body-sm); text-transform: capitalize; }
     .item.is-late .when { color: var(--color-error); }
     .item.is-done { opacity: 0.55; .what strong { text-decoration: line-through; } }
-    @media (max-width: 640px) { .item { grid-template-columns: 24px 1fr auto; } .when { grid-column: 2; } .what { grid-column: 2 / 4; } }
+    @media (max-width: 640px) {
+      .item { grid-template-columns: 24px 1fr auto; row-gap: 4px; }
+      .item > input { grid-column: 1; grid-row: 1; }
+      .when { grid-column: 2; grid-row: 1; }
+      .item > button { grid-column: 3; grid-row: 1; }
+      .what { grid-column: 2 / 4; grid-row: 2; }
+    }
   `,
 })
 export class AgendaComponent implements OnInit {

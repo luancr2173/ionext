@@ -16,7 +16,7 @@
     padding: var(--space-xl) var(--space-lg) var(--space-lg);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--card) 80%, transparent);
+    background: color-mix(in srgb, var(--card) 96%, transparent);
     backdrop-filter: blur(6px);
     transition: transform var(--dur-base) var(--ease-apple), border-color var(--dur-base), box-shadow var(--dur-base);
 

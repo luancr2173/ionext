@@ -46,7 +46,7 @@ interface ContactDraft {
       <p class="muted">Carregando…</p>
     } @else if (filtered().length) {
       <div class="table-wrap">
-        <table class="table">
+        <table class="table table-stack">
           <thead>
             <tr>
               <th>Nome</th><th>Telefone</th><th>Etapa</th>
@@ -57,17 +57,17 @@ interface ContactDraft {
             @for (c of filtered(); track c.id) {
               <tr (click)="open(c)" tabindex="0" (keydown.enter)="open(c)">
                 <td><strong>{{ c.nome }}</strong></td>
-                <td>
+                <td data-label="Telefone">
                   @if (c.telefone) {
                     <a [href]="waLink(c.telefone)" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ c.telefone }}</a>
                   } @else { — }
                 </td>
-                <td>
+                <td data-label="Etapa">
                   @if (stageOf(c.stage_id); as s) {
                     <span class="pill"><span class="dot" [style.background]="s.cor"></span>{{ s.nome }}</span>
                   } @else { — }
                 </td>
-                @for (f of listFields(); track f.id) { <td>{{ fmt(f, c.custom[f.chave]) }}</td> }
+                @for (f of listFields(); track f.id) { <td [attr.data-label]="f.rotulo">{{ fmt(f, c.custom[f.chave]) }}</td> }
               </tr>
             }
           </tbody>
