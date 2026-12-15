@@ -15,3 +15,8 @@ grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 -- o projeto revoga os privilégios padrão de anon/authenticated (ver migration inicial)
 revoke all on schema public from public;
+
+-- Pior caso: o padrão antigo do Supabase, que dá select/insert/update/delete a anon e
+-- authenticated em toda tabela nova de public. As migrations precisam ficar seguras mesmo assim.
+alter default privileges in schema public grant select, insert, update, delete on tables to anon, authenticated;
+alter default privileges in schema public grant usage, select on sequences to anon, authenticated;
