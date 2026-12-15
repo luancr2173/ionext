@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CrmEnvironmentService } from '../core/crm-environment.service';
 import { CrmPlan } from '../core/crm.models';
+import { CRM_PLANS } from '../core/crm-plans.data';
 import { Crm3dIconComponent } from '../shared/crm-3d-icon.component';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
 
@@ -9,7 +9,7 @@ export function brl(value: number): string {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: value % 1 ? 2 : 0 });
 }
 
-/** Planos do CRM IONEXT: preços vêm da tabela crm_plans (dá para mudar sem publicar o site). */
+/** Planos do CRM IONEXT: fixos em core/crm-plans.data.ts (carregam mesmo com o Supabase fora do ar). */
 @Component({
   selector: 'crm-planos',
   imports: [RouterLink, Crm3dIconComponent, ThemeToggleComponent],
@@ -76,19 +76,10 @@ export function brl(value: number): string {
     </div>
   `,
 })
-export class PlanosComponent implements OnInit {
-  private readonly envService = inject(CrmEnvironmentService);
-  protected readonly plans = signal<CrmPlan[]>([]);
+export class PlanosComponent {
+  protected readonly plans = signal<CrmPlan[]>([...CRM_PLANS]);
   protected readonly error = signal('');
   protected readonly fmt = brl;
-
-  async ngOnInit(): Promise<void> {
-    try {
-      this.plans.set(await this.envService.listPlans());
-    } catch {
-      this.error.set('Não foi possível carregar os planos agora. Tente recarregar a página.');
-    }
-  }
 
   protected ctaLabel(_p: CrmPlan): string {
     return 'Testar 7 dias grátis';

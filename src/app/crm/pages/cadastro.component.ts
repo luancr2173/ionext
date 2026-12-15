@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SupabaseService } from '../core/supabase.service';
 import { CrmEnvironmentService } from '../core/crm-environment.service';
 import { CrmPlan, Segment } from '../core/crm.models';
+import { CRM_PLANS } from '../core/crm-plans.data';
 import { brl } from './planos.component';
 import { CrmIconComponent } from '../shared/crm-icon.component';
 import { Crm3dIconComponent } from '../shared/crm-3d-icon.component';
@@ -138,7 +139,7 @@ export class CadastroComponent implements OnInit {
   protected readonly captchaToken = signal('');
   private readonly captcha = viewChild(CaptchaComponent);
 
-  protected readonly plans = signal<CrmPlan[]>([]);
+  protected readonly plans = signal<CrmPlan[]>([...CRM_PLANS]);
   protected plano = 'essencial';
   protected segmento = '';
   protected empresa = '';
@@ -151,13 +152,7 @@ export class CadastroComponent implements OnInit {
     this.loggedIn.set(!!(await this.sb.currentSession()));
     const ramo = this.route.snapshot.queryParamMap.get('ramo');
     const plano = this.route.snapshot.queryParamMap.get('plano');
-    this.envService
-      .listPlans()
-      .then((list) => {
-        this.plans.set(list);
-        if (plano && list.some((p) => p.slug === plano)) this.plano = plano;
-      })
-      .catch(() => this.plans.set([]));
+    if (plano && this.plans().some((p) => p.slug === plano)) this.plano = plano;
     try {
       const list = await this.envService.listSegments();
       this.segments.set(list);

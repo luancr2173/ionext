@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CrmEnvironmentService } from '../core/crm-environment.service';
 import { CrmPlan } from '../core/crm.models';
+import { CRM_PLANS } from '../core/crm-plans.data';
 import { brl } from '../pages/planos.component';
 import { whatsappUrl } from '../../core/config/site.config';
 
@@ -71,10 +72,10 @@ type Estado = 'em_teste' | 'teste_acabou' | 'aguardando' | 'atrasado' | 'cancela
     .small { font-size: var(--font-size-body-sm); }
   `,
 })
-export class AssinaturaComponent implements OnInit {
+export class AssinaturaComponent {
   private readonly envService = inject(CrmEnvironmentService);
 
-  protected readonly plans = signal<CrmPlan[]>([]);
+  protected readonly plans = signal<CrmPlan[]>([...CRM_PLANS]);
   protected readonly busy = signal<string | null>(null);
   protected readonly error = signal('');
   protected readonly fmt = brl;
@@ -139,14 +140,6 @@ export class AssinaturaComponent implements OnInit {
   protected readonly whatsLink = computed(() =>
     whatsappUrl(`Olá! Quero pagar o plano ${this.planName()} do CRM IONEXT (${this.tenant()?.nome ?? ''}).`),
   );
-
-  async ngOnInit(): Promise<void> {
-    try {
-      this.plans.set(await this.envService.listPlans());
-    } catch {
-      this.error.set('Não foi possível carregar os planos.');
-    }
-  }
 
   protected buttonLabel(p: CrmPlan): string {
     if (p.slug === this.currentSlug() && this.chosen()) return 'Plano escolhido';

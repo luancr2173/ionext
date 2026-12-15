@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { CrmEnvironment, CrmPlan, FieldDefinition, Segment, TenantLabels } from './crm.models';
+import { CRM_PLANS } from './crm-plans.data';
 
 const DEFAULT_LABELS: TenantLabels = {
   contato: 'Contato',
@@ -41,17 +42,9 @@ export class CrmEnvironmentService {
     return data as Segment[];
   }
 
-  async listPlans(): Promise<CrmPlan[]> {
-    const { data, error } = await this.sb.client
-      .from('crm_plans')
-      .select('slug, nome, descricao, preco_mensal, preco_primeiro_mes, preco_a_partir, taxa_implantacao, max_usuarios, inclui_agente, destaque, recursos, ordem')
-      .order('ordem');
-    if (error) throw error;
-    return (data ?? []).map((p) => ({
-      ...p,
-      preco_mensal: p.preco_mensal === null ? null : Number(p.preco_mensal),
-      preco_primeiro_mes: p.preco_primeiro_mes === null ? null : Number(p.preco_primeiro_mes),
-    })) as CrmPlan[];
+  /** Planos fixos no código (não dependem do Supabase estar no ar). */
+  listPlans(): CrmPlan[] {
+    return [...CRM_PLANS];
   }
 
   /** Garante que o ambiente está carregado; usado pelo guard do /crm. */
