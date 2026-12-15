@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, ViewEncapsulation, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SupabaseService } from '../core/supabase.service';
@@ -8,6 +8,8 @@ import { brl } from './planos.component';
 import { CrmIconComponent } from '../shared/crm-icon.component';
 import { Crm3dIconComponent } from '../shared/crm-3d-icon.component';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
+import { CaptchaComponent, captchaEnabled } from '../shared/captcha.component';
+import { isValidDocumento, normalizeDocumento } from '../core/documento';
 
 /**
  * Cadastro do cliente: escolhe o ramo de atuação e cria a conta.
@@ -15,7 +17,7 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
  */
 @Component({
   selector: 'crm-cadastro',
-  imports: [FormsModule, RouterLink, CrmIconComponent, Crm3dIconComponent, ThemeToggleComponent],
+  imports: [FormsModule, RouterLink, CrmIconComponent, Crm3dIconComponent, ThemeToggleComponent, CaptchaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['../crm-ui.scss', './auth-pages.scss'],
@@ -36,13 +38,13 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
             <h2>Confirme seu e-mail</h2>
             <p class="muted">Enviamos um link para <strong>{{ email }}</strong>. Depois de confirmar, entre e o seu CRM de
               {{ selectedName() }} será criado automaticamente no plano {{ selectedPlan()?.nome }},
-              com 7 dias de teste grátis. Antes do fim do teste, você escolhe se quer continuar.</p>
+              com 7 dias de teste grátis (um teste por CPF/CNPJ). Antes do fim do teste, você escolhe se quer continuar.</p>
             <a class="btn btn-primary" routerLink="/crm/entrar">Ir para o login</a>
           </div>
         } @else {
           <form class="auth-form auth-form-steps" (ngSubmit)="submit()" #f="ngForm">
             <fieldset class="plans-pick" [disabled]="busy()">
-              <legend class="mono">1 · Plano <span class="legend-note">7 dias grátis em qualquer plano</span> <a routerLink="/crm/planos" class="legend-link">comparar planos</a></legend>
+              <legend class="mono">1 · Plano <span class="legend-note">7 dias grátis em qualquer plano, um teste por CPF/CNPJ</span> <a routerLink="/crm/planos" class="legend-link">comparar planos</a></legend>
               <div class="plan-pills" role="radiogroup" aria-label="Plano">
                 @for (p of plans(); track p.slug) {
                   <label class="plan-pill" [class.is-selected]="plano === p.slug">
@@ -80,8 +82,8 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
                 <input class="input" name="empresa" [(ngModel)]="empresa" required minlength="2" maxlength="120" autocomplete="organization" />
               </label>
               <label class="field">
-                <span>CNPJ (opcional)</span>
-                <input class="input" name="cnpj" [(ngModel)]="cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" />
+                <span>CPF ou CNPJ <b class="req">*</b></span>
+                <input class="input" name="cnpj" [(ngModel)]="cnpj" required maxlength="18" autocapitalize="characters" placeholder="CPF ou CNPJ" />
               </label>
             </fieldset>
 
@@ -103,10 +105,12 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
               </fieldset>
             }
 
+            @if (!loggedIn()) { <crm-captcha action="cadastro" (token)="captchaToken.set($event)" (failed)="captchaFailed()" /> }
+
             @if (error()) { <p class="alert alert-error" role="alert">{{ error() }}</p> }
 
             <div class="auth-actions auth-actions-center">
-              <button class="btn btn-primary btn-wide" type="submit" [disabled]="busy() || f.invalid">
+              <button class="btn btn-primary btn-wide" type="submit" [disabled]="busy() || f.invalid || (needsCaptcha() && !captchaToken())">
                 {{ busy() ? 'Criando seu CRM…' : 'Começar teste grátis de 7 dias' }}
               </button>
               @if (!loggedIn()) {
@@ -131,6 +135,8 @@ export class CadastroComponent implements OnInit {
   protected readonly error = signal('');
   protected readonly done = signal(false);
   protected readonly loggedIn = signal(false);
+  protected readonly captchaToken = signal('');
+  private readonly captcha = viewChild(CaptchaComponent);
 
   protected readonly plans = signal<CrmPlan[]>([]);
   protected plano = 'essencial';
@@ -161,6 +167,14 @@ export class CadastroComponent implements OnInit {
     }
   }
 
+  protected needsCaptcha(): boolean {
+    return captchaEnabled() && !this.loggedIn();
+  }
+
+  protected captchaFailed(): void {
+    this.error.set('Não foi possível carregar a verificação anti-robô. Recarregue a página.');
+  }
+
   protected selectedPlan(): CrmPlan | undefined {
     return this.plans().find((p) => p.slug === this.plano);
   }
@@ -180,9 +194,9 @@ export class CadastroComponent implements OnInit {
       this.error.set('Escolha o ramo de atuação.');
       return;
     }
-    const cnpjDigits = this.cnpj.replace(/\D/g, '');
-    if (cnpjDigits && cnpjDigits.length !== 14) {
-      this.error.set('O CNPJ precisa ter 14 dígitos (ou deixe em branco).');
+    const cnpjDigits = normalizeDocumento(this.cnpj);
+    if (!isValidDocumento(cnpjDigits)) {
+      this.error.set('Confira o CPF ou CNPJ: o número não é válido.');
       return;
     }
 
@@ -200,7 +214,8 @@ export class CadastroComponent implements OnInit {
         password: this.senha,
         options: {
           emailRedirectTo: `${location.origin}/crm`,
-          data: { nome: this.nome.trim(), empresa: this.empresa.trim(), segmento: this.segmento, cnpj: cnpjDigits || null, plano: this.plano },
+          data: { nome: this.nome.trim(), empresa: this.empresa.trim(), segmento: this.segmento, cnpj: cnpjDigits, plano: this.plano },
+          captchaToken: this.captchaToken() || undefined,
         },
       });
       if (error) throw error;
@@ -214,6 +229,7 @@ export class CadastroComponent implements OnInit {
       }
     } catch (e) {
       this.error.set(translateAuthError(e));
+      this.captcha()?.reset();
     } finally {
       this.busy.set(false);
     }
@@ -227,5 +243,6 @@ export function translateAuthError(e: unknown): string {
   if (/email not confirmed/i.test(msg)) return 'Confirme seu e-mail pelo link que enviamos antes de entrar.';
   if (/password/i.test(msg) && /characters|weak/i.test(msg)) return 'Senha fraca: use pelo menos 8 caracteres.';
   if (/rate limit/i.test(msg)) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos.';
+  if (/captcha/i.test(msg)) return 'Confirme a verificação anti-robô e tente de novo.';
   return 'Não foi possível concluir agora. Tente novamente em instantes.';
 }
