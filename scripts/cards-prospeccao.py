@@ -26,6 +26,7 @@ MODELOS = {
     "academia-musculacao": ("a sua academia", "academia"),
     "studio-pilates": ("o seu studio", "studio de pilates"),
     "box-cross": ("o seu box", "cross training"),
+    "agropecuaria": ("a sua agropecuária", "agropecuária"),
 }
 
 TEMPLATE = """<!doctype html><html><head><meta charset="utf-8"><style>

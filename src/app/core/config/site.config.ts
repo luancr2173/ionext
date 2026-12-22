@@ -238,7 +238,7 @@ export const SITE_CONFIG = {
       lead: 'Sites para o seu negócio',
       em: 'com cara de marca grande.',
       subtitle:
-        'Modelos de demonstração para clínicas, barbearias, salões, restaurantes, lojas de celular, assistência técnica e academias, sem marca real e com dados de exemplo. Escolha o seu ramo: o design, a experiência no celular e os botões de WhatsApp são o padrão que a Ionext entrega.',
+        'Modelos de demonstração para clínicas, barbearias, salões, restaurantes, lojas de celular, assistência técnica, academias, lojas de roupa e agropecuárias, sem marca real e com dados de exemplo. Escolha o seu ramo: o design, a experiência no celular e os botões de WhatsApp são o padrão que a Ionext entrega.',
       note:
         'Estes são modelos criados pela Ionext para mostrar o padrão de trabalho, não sites de clientes. Cada site real é feito do zero com a marca, as fotos, os serviços e os profissionais do seu negócio.',
       filterLabel: 'Ramo de atuação',
@@ -811,7 +811,7 @@ export const SITE_CONFIG = {
 
 /** Sites-modelo do portfólio (sem marca real; arquivos em public/modelos/<slug>/). */
 /** Ramos de atuação do portfólio. O id vai na URL: /portfolio?ramo=barbearias */
-export type PortfolioSectorId = 'clinicas' | 'barbearias' | 'restaurantes' | 'celulares' | 'academias' | 'moda';
+export type PortfolioSectorId = 'clinicas' | 'barbearias' | 'restaurantes' | 'celulares' | 'academias' | 'moda' | 'agro';
 
 export interface PortfolioSector {
   id: PortfolioSectorId;
@@ -879,6 +879,16 @@ export const PORTFOLIO_SECTORS: readonly PortfolioSector[] = [
       em: 'a próxima.',
       text: 'Conte como você vende hoje. A gente mostra como ficaria o seu site, com coleção, looks, guia de medidas e a sacola que fecha o pedido no WhatsApp.',
       message: 'Olá! Vi o portfólio de sites da Ionext e quero um site assim para a minha loja de roupas.',
+    },
+  },
+  {
+    id: 'agro',
+    label: 'Agropecuárias & casas de ração',
+    cta: {
+      lead: 'A sua loja pode ser',
+      em: 'a próxima.',
+      text: 'Conte como você recebe pedidos hoje. A gente mostra como ficaria o seu site, com os produtos da loja e a lista de compras que chega pronta no WhatsApp.',
+      message: 'Olá! Vi o portfólio de sites da Ionext e quero um site assim para a minha agropecuária.',
     },
   },
 ];
@@ -1135,5 +1145,19 @@ export const PORTFOLIO_ITEMS: readonly PortfolioItem[] = [
     image: '/assets/portfolio/loja-roupas.jpg',
     imageMobile: '/assets/portfolio/loja-roupas-mobile.jpg',
     whatsappMessage: 'Olá! Vi o modelo de site de loja de roupas no portfólio da Ionext e quero um site assim para a minha loja.',
+  },
+  {
+    slug: 'agropecuaria',
+    sector: 'agro',
+    name: 'Agropecuária e casa de ração',
+    segment: 'Amarelo-milho e vermelho',
+    concept: 'Uma balança de balcão em 3D: o milho cai no prato e o ponteiro sobe até o peso.',
+    description:
+      'Colorido como saco de ração: produtos por tipo de bicho, horta e ferragem, kit para quem leva pintinho e uma caderneta em que o cliente monta a lista e manda pelo WhatsApp.',
+    features: ['Cena 3D própria', 'Lista de compras no WhatsApp', 'Venda por quilo ou saco', 'Feito para o celular'],
+    url: '/modelos/agropecuaria/index.html',
+    image: '/assets/portfolio/agropecuaria.jpg',
+    imageMobile: '/assets/portfolio/agropecuaria-mobile.jpg',
+    whatsappMessage: 'Olá! Vi o modelo de site de agropecuária no portfólio da Ionext e quero um site assim para a minha loja.',
   },
 ];

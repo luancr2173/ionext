@@ -65,6 +65,7 @@ node_modules/node/bin/node.exe node_modules/@angular/cli/bin/ng.js serve
 - `/portfolio?ramo=restaurantes` — só os modelos de lanchonete, restaurante e pizzaria
 - `/portfolio?ramo=celulares` — só os modelos de celulares e assistência técnica
 - `/portfolio?ramo=moda` — só os modelos de loja de roupas e moda
+- `/portfolio?ramo=agro` — só os modelos de agropecuária e casa de ração
 
 Os modelos **não usam nome de marca nem de profissional** (aparecem como "Sua Clínica", "Sua Barbearia", "Nome do(a) dentista", "Nome do barbeiro"), para não coincidir com negócios reais; endereço, telefone e preços são de exemplo; cada modelo tem um selo de "Modelo de demonstração" no topo, `noindex` e uma nota no rodapé. O Neo (agente de WhatsApp) envia este link quando o cliente demonstra interesse e apresenta os sites como modelos, nunca como clientes.
 
@@ -83,6 +84,7 @@ Os modelos **não usam nome de marca nem de profissional** (aparecem como "Sua C
 | Loja de celulares | Celulares & assistência | `public/modelos/loja-smartphones/` | iPhone 17 em titânio azul aço com módulo em pílula, que alterna para Xiaomi e Galaxy com giro ao clicar | Preto grafite `#0b0c0f` + dourado titânio `#dfab52` · Bodoni Moda + Instrument Sans + IBM Plex Mono |
 | Laboratório de placas | Celulares & assistência | `public/modelos/reparo-placas/` | Microprocessador BGA e circuitos em escala nanométrica pulsando dados | Preto profundo `#080c0a` + verde esmeralda `#00f58d` · Space Grotesk + Instrument Sans + JetBrains Mono |
 | Loja de roupas autoral (TRAMA, marca fictícia) | Lojas de roupa & moda | `public/modelos/loja-roupas/` | Giro 360° da camiseta grafite estonada TRAMA a partir de 6 fotos de produto (`img/tee/`, recortadas da referência do Luan): gira sozinha parando em cada vista, arrastar gira com inércia, toque avança uma vista; a vista atual aparece no rodapé do hero. Sacola funcional que monta o pedido no WhatsApp; fotos de pessoas do Unsplash (créditos no rodapé) | Quase-preto `#0c0c0d` + limão `#d7ff3d` · Archivo expandida + Instrument Serif + JetBrains Mono |
+| Agropecuária | Agropecuárias & casas de ração | `public/modelos/agropecuaria/` | Balança de balcão esmaltada: o milho cai no prato e o ponteiro sobe até o peso; o botão "Mais um punhado" despeja mais. Lista de compras (`lista.js`) que monta a caderneta do pedido. Para apresentar a um lead, `?nome=Nome da Loja` troca o nome no topo e no rodapé (o selo de modelo continua) | Amarelo-milho `#f7c325` + verde-garrafa `#12301f` + vermelho `#b9240f` · Archivo condensada + Instrument Sans |
 
 - **Novo ramo ou modelo**: acrescente o ramo em `PORTFOLIO_SECTORS` (id, nome e CTA do fim da página) e o modelo em `PORTFOLIO_ITEMS` com o `sector` certo. O aviso do botão de WhatsApp dos modelos se adapta ao ramo pela opção `copy` do `initModelo` (ex.: "WhatsApp da barbearia", "O cliente").
 

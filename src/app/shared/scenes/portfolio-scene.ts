@@ -18,6 +18,7 @@ const SHOTS = [
   '/assets/portfolio/salao-beleza.jpg',
   '/assets/portfolio/restaurante.jpg',
   '/assets/portfolio/loja-smartphones.jpg',
+  '/assets/portfolio/agropecuaria.jpg',
   '/assets/portfolio/ortodontia.jpg',
   '/assets/portfolio/barbearia-urbana.jpg',
   '/assets/portfolio/pizzaria.jpg',
