@@ -336,7 +336,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   /**
    * Momento de apoio da home: a conversa do Neo avança com a rolagem e, ao lado,
-   * a ficha do contato vai sendo preenchida (chegou → entendido → qualificado → CRM).
+   * a ficha do contato vai sendo preenchida (chegou → entendido → qualificado → registrado).
    * Desktop: a seção fica fixa enquanto a conversa acontece. Celular: sem fixar,
    * a conversa avança enquanto a seção atravessa a tela. Sem animações: tudo
    * visível desde o início (nada é revelado só por movimento).

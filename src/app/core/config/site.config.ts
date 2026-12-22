@@ -167,7 +167,7 @@ export const SITE_CONFIG = {
         },
         {
           sender: 'neo',
-          text: 'Entendi perfeitamente. Nossos agentes qualificam em segundos e agendam reuniões 24/7 direto no CRM.',
+          text: 'Entendi perfeitamente. Nossos agentes qualificam em segundos e agendam reuniões 24/7 direto na sua agenda.',
           time: '14:21',
         },
         {
@@ -280,10 +280,6 @@ export const SITE_CONFIG = {
     // Integrações citadas em customSolutions — confirme antes de exibir logos oficiais
     marquee: [
       'WhatsApp Oficial',
-      'HubSpot',
-      'Pipedrive',
-      'RD Station',
-      'Salesforce',
       'Google Agenda',
       'Outlook 365',
       'TOTVS',
@@ -302,20 +298,20 @@ export const SITE_CONFIG = {
       bullets: [
         'Responde no WhatsApp em segundos, 24/7',
         'Agenda direto no Google Agenda ou Outlook',
-        'Registra cada conversa no seu CRM',
+        'Entrega ao seu time o resumo de cada conversa',
       ],
       cta: 'Quero um Neo na minha empresa',
       /** Ficha que o Neo monta durante a conversa de demonstração (mesmo conteúdo do chat, nada além). */
       lead: {
         title: 'Ficha do contato',
         note: 'Gerada pelo Neo durante a conversa · demonstração',
-        steps: ['Chegou', 'Entendido', 'Qualificado', 'No CRM'],
+        steps: ['Chegou', 'Entendido', 'Qualificado', 'Registrado'],
         fields: [
           { label: 'Origem', value: 'WhatsApp · 14:20' },
           { label: 'Desafio', value: 'Demora para responder; clientes esfriam antes do agendamento' },
           { label: 'Próximo passo', value: 'Diagnóstico gratuito de 30 min' },
         ],
-        done: 'Registrado no CRM',
+        done: 'Ficha registrada',
       },
     },
     finalCta: {
@@ -428,7 +424,7 @@ export const SITE_CONFIG = {
           'Aumento médio de até 35% na conversão de clientes que demandam venda consultiva',
           'Ciclo médio de vendas encurtado de semanas para horas',
         ],
-        integrations: ['WhatsApp Oficial', 'HubSpot', 'Pipedrive', 'Salesforce', 'Stripe / Asaas', 'DocuSign'],
+        integrations: ['WhatsApp Oficial', 'Stripe / Asaas', 'DocuSign'],
       },
       {
         id: 'prospectar',
@@ -473,7 +469,7 @@ export const SITE_CONFIG = {
           'Eliminação de tarefas manuais de garimpo e pesquisa para o time de pré-vendas (SDRs)',
           'Pipeline previsível com reuniões de decisores qualificadas entrando continuamente',
         ],
-        integrations: ['LinkedIn Sales Navigator', 'Apollo.io', 'Clearbit', 'Google Workspace', 'Outlook 365', 'CRMs'],
+        integrations: ['LinkedIn Sales Navigator', 'Apollo.io', 'Clearbit', 'Google Workspace', 'Outlook 365'],
       },
       {
         id: 'conectar',
@@ -481,10 +477,10 @@ export const SITE_CONFIG = {
         stepNumber: '03',
         category: 'Integração',
         badge: 'Sistemas & Legados',
-        description: 'Integrações com CRM, ERP, ferramentas legadas e bancos de dados.',
+        description: 'Integrações com ERP, ferramentas legadas e bancos de dados.',
         detailedTitle: 'Orquestração de Dados e Integração com Sistemas Legados',
         detailedDescription:
-          'A infraestrutura que liga o cérebro da IA ao coração operacional da sua empresa. Sem exigir a substituição de softwares antigos ou mudanças bruscas no fluxo de trabalho existente, criamos middlewares e pontes seguras para que os agentes de IA consultem estoques, verifiquem tabelas de preço, atualizem cadastros no ERP e registrem cada contato no CRM em tempo real.',
+          'A infraestrutura que liga o cérebro da IA ao coração operacional da sua empresa. Sem exigir a substituição de softwares antigos ou mudanças bruscas no fluxo de trabalho existente, criamos middlewares e pontes seguras para que os agentes de IA consultem estoques, verifiquem tabelas de preço, atualizem cadastros e registrem cada contato no ERP em tempo real.',
         howItWorks: [
           {
             title: 'Mapeamento da Arquitetura de Dados',
@@ -499,7 +495,7 @@ export const SITE_CONFIG = {
           {
             title: 'Sincronização Bidirecional Contínua',
             description:
-              'Garantia de consistência em tempo real entre CRM, ERP e canais de atendimento.',
+              'Garantia de consistência em tempo real entre ERP, bancos de dados e canais de atendimento.',
           },
           {
             title: 'Governança & Segurança LGPD',
@@ -508,7 +504,7 @@ export const SITE_CONFIG = {
           },
         ],
         deliverables: [
-          'Middlewares e conectores customizados para ERPs, CRMs e bancos relacionais',
+          'Middlewares e conectores customizados para ERPs e bancos relacionais',
           'Camada de cache inteligente e proteção para preservar a estabilidade de sistemas legados',
           'Documentação técnica completa de arquitetura, dicionário de dados e endpoints',
           'Relatórios de monitoramento e auditoria de tráfego em conformidade com a LGPD',
@@ -518,7 +514,7 @@ export const SITE_CONFIG = {
           'Dados comerciais e operacionais unificados em tempo real sem silos departamentais',
           'Aproveitamento máximo dos investimentos já realizados em softwares corporativos',
         ],
-        integrations: ['SAP', 'TOTVS', 'Salesforce', 'RD Station', 'PostgreSQL', 'Oracle', 'Webhooks REST/GraphQL'],
+        integrations: ['SAP', 'TOTVS', 'PostgreSQL', 'Oracle', 'Webhooks REST/GraphQL'],
       },
       {
         id: 'criar',
@@ -653,7 +649,7 @@ export const SITE_CONFIG = {
           'Eliminação de contratação de ferramentas redundantes ou ineficientes',
           'Plano de ação claro para destravar o crescimento e multiplicar a eficiência comercial',
         ],
-        integrations: ['Auditorias de CRM', 'Gravações Google Meet/Zoom', 'Transcrições', 'Dashboards Executivos'],
+        integrations: ['Gravações Google Meet/Zoom', 'Transcrições', 'Dashboards Executivos'],
       },
     ] as CustomSolutionItem[],
   },
@@ -684,7 +680,7 @@ export const SITE_CONFIG = {
         summary: 'Construímos, conectamos e validamos antes da liberação.',
         details: [
           'Treinamento da IA com regras de negócio e tom de voz exclusivo',
-          'Integração com WhatsApp oficial, CRMs e agendas',
+          'Integração com WhatsApp oficial e agendas',
           'Bateria de testes de edge cases e homologação assistida',
         ],
       },
@@ -731,12 +727,11 @@ export const SITE_CONFIG = {
         name: 'Profissional',
         target: 'Médias empresas',
         description:
-          'Atender, Agendar, Acompanhar e Enxergar integrados ao CRM para uma esteira comercial completa.',
+          'Atender, Agendar, Acompanhar e Enxergar integrados em uma esteira comercial completa.',
         pricingModel: 'Implementação + mensalidade',
         featured: true,
         features: [
           'Produtos de entrada integrados',
-          'Sincronização bidirecional com CRM',
           'Agendamento automático de reuniões',
           'Cadência de follow-up inteligente',
           'Painel de métricas em tempo real',
@@ -755,7 +750,7 @@ export const SITE_CONFIG = {
         featured: false,
         features: [
           'Agentes de vendas e suporte sob medida',
-          'Integrações com CRM, ERP e legados',
+          'Integrações com ERP e legados',
           'Segurança avançada e conformidade LGPD',
           'SLA de disponibilidade e resposta garantidos',
           'Gerente de conta técnico dedicado',
@@ -786,7 +781,7 @@ export const SITE_CONFIG = {
       'Demora para qualificar clientes',
       'Clientes esquecidos no follow-up',
       'Perda de reuniões por no-show',
-      'Integração com CRM / ERP legados',
+      'Integração com ERP / sistemas legados',
       'Outro gargalo operacional',
     ],
     expectationTimeline: [

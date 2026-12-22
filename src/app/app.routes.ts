@@ -67,11 +67,8 @@ export const routes: Routes = [
         'Fale com a IONEXT pelo WhatsApp ou pelo formulário e receba em até 24h um diagnóstico gratuito do seu funil de vendas. Agência de IA em Brasília.',
     },
   },
-  {
-    // CRM por ramo de atuação: cadastro, login e ambiente do cliente
-    path: 'crm',
-    loadChildren: () => import('./crm/crm.routes').then((m) => m.CRM_ROUTES),
-  },
+  // O CRM (src/app/crm) está guardado para o futuro e fora do site desde 22/12/2026.
+  // Para voltar: reverta o commit que tirou esta rota e reative o Supabase `ionext-crm`.
   {
     path: '**',
     loadComponent: () =>
