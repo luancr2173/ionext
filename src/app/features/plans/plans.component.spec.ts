@@ -29,14 +29,30 @@ describe('PlansComponent', () => {
     buttons.forEach((button, index) => button.click());
 
     expect(openWhatsAppSpy).toHaveBeenCalledTimes(SITE_CONFIG.plans.items.length);
-    SITE_CONFIG.plans.items.forEach((plan, index) => {
-      expect(openWhatsAppSpy).toHaveBeenNthCalledWith(index + 1, {
-        name: plan.name,
-        subtitle: plan.description,
-        description: plan.price,
-        highlight: plan.target,
-        id: plan.id,
-      });
-    });
+    expect(openWhatsAppSpy.mock.calls.map(([c]) => [c.id, c.name, c.description])).toEqual([
+      ['base', 'Agente base (semestral)', 'R$ 400 por mês'],
+      ['base-servicos', 'Base + serviços (semestral)', 'R$ 400 + R$ 200 por serviço'],
+      ['sob-medida', 'Sob medida', 'Orçamento por projeto'],
+    ]);
+  });
+
+  it('updates prices and commitment when the term changes', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const pick = (id: string) => {
+      el.querySelector<HTMLInputElement>(`input[value="${id}"]`)!.click();
+      fixture.detectChanges();
+      return [...el.querySelectorAll('.plan-pricing-model')].map((n) => n.textContent);
+    };
+
+    const mensal = pick('mensal');
+    expect(mensal[0]).toContain('R$ 460 por mês');
+    expect(mensal[0]).toContain('sem fidelidade');
+    expect(mensal[1]).toContain('R$\u00a0920');
+
+    const anual = pick('anual');
+    expect(anual[0]).toContain('R$ 360 por mês');
+    expect(anual[0]).toContain('fidelidade de 12 meses');
+    expect(anual[1]).toContain('R$ 360 + R$ 180 por serviço');
+    expect(anual[2]).toContain('Orçamento por projeto');
   });
 });

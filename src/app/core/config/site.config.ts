@@ -55,13 +55,28 @@ export interface HeroStatItem {
   label: string;
 }
 
+/** Prazo do plano: muda a mensalidade e a fidelidade, não o que o agente faz. */
+export interface PlanTerm {
+  id: 'mensal' | 'semestral' | 'anual';
+  label: string;
+  /** mensalidade do agente base, em reais */
+  base: number;
+  /** cada serviço a mais, em reais por mês */
+  service: number;
+  /** completa "Primeiro mês grátis. Depois, …" */
+  commitment: string;
+  summary: string;
+}
+
 export interface PlanItem {
   id: string;
   name: string;
   target: string;
   description: string;
-  /** valor em destaque, como a Julia informa */
-  price: string;
+  /** 'base' e 'services' seguem o prazo escolhido; sem isso, vale o texto de `price` */
+  pricing?: 'base' | 'services';
+  /** valor em destaque quando não depende do prazo */
+  price?: string;
   priceNote?: string;
   /** selo do plano em destaque */
   badge?: string;
@@ -226,7 +241,7 @@ export const SITE_CONFIG = {
       lead: 'Pague só pelo que',
       em: 'o seu agente faz.',
       subtitle:
-        'Agente base por R$ 400 por mês. Cada serviço a mais soma R$ 200. O primeiro mês é grátis e, se você continuar, a fidelidade é de 6 meses.',
+        'Escolha o prazo e some só os serviços que fazem sentido. No semestral, o agente base custa R$ 400 por mês e cada serviço a mais, R$ 200. O primeiro mês é grátis em todos os planos.',
       cta: {
         lead: 'Não sabe quais serviços',
         em: 'escolher?',
@@ -705,13 +720,20 @@ export const SITE_CONFIG = {
   },
 
   /**
-   * Preços oficiais: os mesmos do Prospect (tabela `servico`) e do que a Julia informa no
-   * WhatsApp. Ao mudar um valor, mude nos três lugares.
+   * Preços oficiais. O semestral é a referência: os mesmos valores do Prospect (tabela
+   * `servico`) e do que a Julia informa no WhatsApp. O app usa a tabela `app_plans` do Supabase
+   * `ionext-agent-builder`. Ao mudar um valor, mude em todos.
    */
   plans: {
     label: 'Preço aberto',
     title: 'Planos',
-    subtitle: 'Comece pelo agente base e some só os serviços que fazem sentido. O primeiro mês é grátis; se continuar, a fidelidade é de 6 meses.',
+    subtitle: 'O primeiro mês é grátis em todos. Depois, quanto maior o prazo, menor a mensalidade.',
+    defaultTerm: 'semestral',
+    terms: [
+      { id: 'mensal', label: 'Mensal', base: 460, service: 230, commitment: 'sem fidelidade', summary: 'Sem fidelidade: cancele quando quiser.' },
+      { id: 'semestral', label: 'Semestral', base: 400, service: 200, commitment: 'fidelidade de 6 meses', summary: '13% a menos que o mensal, com fidelidade de 6 meses.' },
+      { id: 'anual', label: 'Anual', base: 360, service: 180, commitment: 'fidelidade de 12 meses', summary: '22% a menos que o mensal, com fidelidade de 12 meses.' },
+    ] as PlanTerm[],
     note: 'Dashboards, sites e landing pages são projetos à parte, com orçamento próprio.',
     items: [
       {
@@ -719,8 +741,7 @@ export const SITE_CONFIG = {
         name: 'Agente base',
         target: 'Para começar',
         description: 'O agente de IA que atende o WhatsApp da sua empresa e qualifica cada cliente.',
-        price: 'R$ 400 por mês',
-        priceNote: 'Primeiro mês grátis. Depois, fidelidade de 6 meses',
+        pricing: 'base',
         featured: false,
         features: [
           'Atende no WhatsApp 24 horas por dia',
@@ -738,8 +759,7 @@ export const SITE_CONFIG = {
         target: 'Do seu jeito',
         badge: 'Monte o seu',
         description: 'O agente base com os serviços que você escolher, para pagar só pelo que usa.',
-        price: 'R$ 400 + R$ 200 por serviço',
-        priceNote: 'Por mês. Primeiro mês grátis; depois, fidelidade de 6 meses. Ex.: com agendamento e follow-up, R$ 800.',
+        pricing: 'services',
         featured: true,
         features: [
           'Agendamento com confirmação e lembrete',
