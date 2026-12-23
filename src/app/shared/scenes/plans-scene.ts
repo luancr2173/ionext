@@ -1,6 +1,6 @@
 /**
  * Planos — "três volumes".
- * Essencial, Profissional e Enterprise como pilares de camadas empilhadas, cada um
+ * Agente base, Base + serviços e Sob medida como pilares de camadas empilhadas, cada um
  * mais alto que o anterior. O do meio (o plano em destaque) é azul sólido, como na
  * página; os outros são vidro. Partículas sobem pelos pilares: crescimento.
  */

@@ -31,9 +31,9 @@ describe('PlansComponent', () => {
     expect(openWhatsAppSpy).toHaveBeenCalledTimes(SITE_CONFIG.plans.items.length);
     SITE_CONFIG.plans.items.forEach((plan, index) => {
       expect(openWhatsAppSpy).toHaveBeenNthCalledWith(index + 1, {
-        name: `Plano ${plan.name}`,
+        name: plan.name,
         subtitle: plan.description,
-        description: plan.pricingModel,
+        description: plan.price,
         highlight: plan.target,
         id: plan.id,
       });

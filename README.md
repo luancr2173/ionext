@@ -26,7 +26,7 @@ Frontend público institucional, construído como SPA em Angular 22 com componen
 - **Uma arte 3D por página** (`src/app/shared/scenes/`), todas com o mesmo material (metal, vidro, partículas em azul íon):
   - **Serviços** — `services-scene.ts`: os 5 produtos como ícones em metal (balão de conversa, calendário, seta de retorno, gráfico, janela de site) orbitando o símbolo, ligados por pulsos de dados.
   - **Processo** — `process-scene.ts`: uma planta que se monta em três atos — arestas (Diagnóstico), blocos descendo (Implementação), módulos acesos com dados correndo (Operação).
-  - **Planos** — `plans-scene.ts`: três pilares de camadas (Essencial, Profissional, Enterprise); o do meio em azul sólido, como o plano em destaque.
+  - **Planos** — `plans-scene.ts`: três pilares de camadas (Agente base, Base + serviços, Sob medida); o do meio em azul sólido, como o plano em destaque.
   - **Portfólio** — `portfolio-scene.ts`: galeria em perspectiva com as capturas reais dos sites-modelo.
   - **Contato e 404** continuam com o funil compacto (o contato é a saída do funil).
   - Base comum em `scene-kit.ts` (renderer, luz, laço, mouse/scroll, tema, seletor de animações, queda de qualidade e limpeza). A diretiva `canvas[appFunnelScene="hero|compact|services|process|plans|portfolio"]` escolhe a cena; cada uma é um chunk separado.

@@ -96,6 +96,7 @@
     .plan-target,
     .plan-description,
     .pricing-label,
+    .pricing-note,
     .plan-feature-item {
       color: rgba(255, 255, 255, 0.82);
     }
@@ -193,6 +194,12 @@
   color: var(--fg);
 }
 
+.pricing-note {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
 .plan-features-list {
   flex: 1;
   display: flex;
@@ -219,4 +226,11 @@
 
 .plan-cta {
   margin-top: auto;
+}
+
+.plans-note {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg-muted);
 }

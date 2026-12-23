@@ -41,10 +41,10 @@ export const routes: Routes = [
     path: 'planos',
     loadComponent: () =>
       import('./pages/planos/planos.component').then((m) => m.PlanosPageComponent),
-    title: 'Planos de agentes de IA para empresas — IONEXT',
+    title: 'Planos e preços de agentes de IA — IONEXT',
     data: {
       description:
-        'Planos Essencial, Profissional e Enterprise para colocar agentes de IA no WhatsApp da sua empresa, do primeiro produto ao projeto sob medida.',
+        'Agente de IA no WhatsApp por R$ 400 por mês, com o primeiro mês grátis. Cada serviço a mais, como agendamento ou follow-up, soma R$ 200.',
     },
   },
   {

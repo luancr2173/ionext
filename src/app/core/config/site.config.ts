@@ -60,7 +60,11 @@ export interface PlanItem {
   name: string;
   target: string;
   description: string;
-  pricingModel: string;
+  /** valor em destaque, como a Julia informa */
+  price: string;
+  priceNote?: string;
+  /** selo do plano em destaque */
+  badge?: string;
   featured?: boolean;
   features: string[];
   ctaText: string;
@@ -218,16 +222,16 @@ export const SITE_CONFIG = {
     },
     planos: {
       index: '04',
-      label: 'Modelos de parceria',
-      lead: 'Um plano para cada',
-      em: 'estágio da operação.',
+      label: 'Planos e preços',
+      lead: 'Pague só pelo que',
+      em: 'o seu agente faz.',
       subtitle:
-        'Estruturas de investimento sem surpresa, desenhadas para o tamanho do seu time e a complexidade do seu funil.',
+        'Agente base por R$ 400 por mês. Cada serviço a mais soma R$ 200, e o primeiro mês é grátis.',
       cta: {
-        lead: 'Ficou entre',
-        em: 'dois planos?',
-        text: 'Fale com um consultor: em poucos minutos de conversa a gente indica o plano que cabe na sua operação.',
-        message: 'Olá! Vi os planos da Ionext e quero ajuda para escolher o ideal para a minha empresa.',
+        lead: 'Não sabe quais serviços',
+        em: 'escolher?',
+        text: 'Conte como é o seu atendimento hoje. Em 15 minutos de conversa a gente indica o que faz sentido para a sua empresa.',
+        message: 'Olá! Vi os preços no site da Ionext e quero ajuda para escolher os serviços do meu agente.',
         secondaryLabel: 'Ver serviços',
         secondaryLink: '/servicos',
       },
@@ -700,63 +704,69 @@ export const SITE_CONFIG = {
     ] as ProcessStep[],
   },
 
+  /**
+   * Preços oficiais: os mesmos do Prospect (tabela `servico`) e do que a Julia informa no
+   * WhatsApp. Ao mudar um valor, mude nos três lugares.
+   */
   plans: {
+    label: 'Preço aberto',
     title: 'Planos',
-    subtitle: 'Estruturas desenhadas para cada estágio de maturidade.',
+    subtitle: 'Comece pelo agente base e some só os serviços que fazem sentido. O primeiro mês é grátis.',
+    note: 'Dashboards, sites e landing pages são projetos à parte, com valor único.',
     items: [
       {
-        id: 'essencial',
-        name: 'Essencial',
-        target: 'Pequenas empresas',
-        description:
-          'Um produto de entrada — geralmente o Atender — para garantir resposta imediata e qualificação contínua.',
-        pricingModel: 'Preço fixo + mensalidade',
+        id: 'base',
+        name: 'Agente base',
+        target: 'Para começar',
+        description: 'O agente de IA que atende o WhatsApp da sua empresa e qualifica cada cliente.',
+        price: 'R$ 400 por mês',
+        priceNote: 'Primeiro mês grátis',
         featured: false,
         features: [
-          '1 agente de IA dedicado no WhatsApp',
-          'Qualificação automática de clientes 24/7',
-          'Transbordo humanizado para atendentes',
-          'Base de conhecimento customizada',
-          'Relatório quinzenal de desempenho',
+          'Atende no WhatsApp 24 horas por dia',
+          'Tira dúvidas com o seu catálogo e estoque',
+          'Qualifica e separa quem quer comprar',
+          'Entrega o resumo da conversa ao seu time',
+          'Leva o cliente até a loja',
         ],
-        ctaText: 'Escolher Essencial',
+        ctaText: 'Quero o agente base',
         ctaHref: '/contato',
       },
       {
-        id: 'profissional',
-        name: 'Profissional',
-        target: 'Médias empresas',
-        description:
-          'Atender, Agendar, Acompanhar e Enxergar integrados em uma esteira comercial completa.',
-        pricingModel: 'Implementação + mensalidade',
+        id: 'base-servicos',
+        name: 'Base + serviços',
+        target: 'Do seu jeito',
+        badge: 'Monte o seu',
+        description: 'O agente base com os serviços que você escolher, para pagar só pelo que usa.',
+        price: 'R$ 400 + R$ 200 por serviço',
+        priceNote: 'Por mês, com o primeiro grátis. Ex.: com agendamento e follow-up, R$ 800.',
         featured: true,
         features: [
-          'Produtos de entrada integrados',
-          'Agendamento automático de reuniões',
-          'Cadência de follow-up inteligente',
-          'Painel de métricas em tempo real',
-          'Suporte prioritário via canal dedicado',
+          'Agendamento com confirmação e lembrete',
+          'Follow-up de quem pediu orçamento e sumiu',
+          'Pedidos e orçamentos prontos para a equipe',
+          'Áudio e imagem: ouve e lê o que o cliente manda',
+          'Cobrança por Pix ou link de pagamento',
+          'Instagram e chat do site',
         ],
-        ctaText: 'Escolher Profissional',
+        ctaText: 'Montar meu agente',
         ctaHref: '/contato',
       },
       {
-        id: 'enterprise',
-        name: 'Enterprise',
-        target: 'Grandes operações',
-        description:
-          'Projetos sob medida, arquitetura personalizada, segurança de dados enterprise e SLA garantido.',
-        pricingModel: 'Contrato por escopo',
+        id: 'sob-medida',
+        name: 'Sob medida',
+        target: 'Operações complexas',
+        description: 'Projetos com integrações e regras próprias, desenhados a partir de um diagnóstico do seu funil.',
+        price: 'Orçamento por projeto',
+        priceNote: 'Depois do diagnóstico gratuito',
         featured: false,
         features: [
           'Agentes de vendas e suporte sob medida',
           'Integrações com ERP e legados',
           'Segurança avançada e conformidade LGPD',
-          'SLA de disponibilidade e resposta garantidos',
-          'Gerente de conta técnico dedicado',
           'Treinamento e capacitação do time',
         ],
-        ctaText: 'Falar com Consultor',
+        ctaText: 'Falar com a Ionext',
         ctaHref: '/contato',
       },
     ] as PlanItem[],

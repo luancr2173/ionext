@@ -14,7 +14,7 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
       <div class="container plans-container">
         <!-- Section Header -->
         <header class="section-header" appReveal>
-          <span class="mono-label section-label">(A) — Três formatos, sem letra miúda</span>
+          <span class="mono-label section-label">(A) — {{ config.label }}</span>
           <h2 class="section-title">
             <span class="masked-title-inner">{{ config.title }}</span>
           </h2>
@@ -30,8 +30,8 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
               appReveal
               [appRevealDelay]="idx * 120"
             >
-              @if (plan.featured) {
-                <div class="featured-badge">Mais Escolhido</div>
+              @if (plan.badge) {
+                <div class="featured-badge">{{ plan.badge }}</div>
               }
 
               <div class="plan-header">
@@ -40,10 +40,13 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
                 <p class="plan-description">{{ plan.description }}</p>
               </div>
 
-              <!-- Pricing Model (No R$ values as required) -->
+              <!-- Preço -->
               <div class="plan-pricing-model">
-                <span class="pricing-label">Formato:</span>
-                <span class="pricing-value">{{ plan.pricingModel }}</span>
+                <span class="pricing-label">Investimento</span>
+                <span class="pricing-value">{{ plan.price }}</span>
+                @if (plan.priceNote) {
+                  <span class="pricing-note">{{ plan.priceNote }}</span>
+                }
               </div>
 
               <!-- Features Checklist -->
@@ -82,6 +85,8 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
             </article>
           }
         </div>
+
+        <p class="plans-note">{{ config.note }}</p>
       </div>
     </section>
   `,
@@ -94,9 +99,9 @@ export class PlansComponent {
   protected onPlanCtaClick(event: MouseEvent, plan: PlanItem): void {
     event.preventDefault();
     this.contactService.openServiceQuoteWhatsApp({
-      name: `Plano ${plan.name}`,
+      name: plan.name,
       subtitle: plan.description,
-      description: plan.pricingModel,
+      description: plan.price,
       highlight: plan.target,
       id: plan.id,
     });
