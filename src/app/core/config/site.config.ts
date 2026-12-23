@@ -712,7 +712,7 @@ export const SITE_CONFIG = {
     label: 'Preço aberto',
     title: 'Planos',
     subtitle: 'Comece pelo agente base e some só os serviços que fazem sentido. O primeiro mês é grátis.',
-    note: 'Dashboards, sites e landing pages são projetos à parte, com valor único.',
+    note: 'Dashboards, sites e landing pages são projetos à parte, com orçamento próprio.',
     items: [
       {
         id: 'base',
