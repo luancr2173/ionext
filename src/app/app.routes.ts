@@ -24,7 +24,7 @@ export const routes: Routes = [
     title: 'Serviços de IA para vendas e atendimento — IONEXT',
     data: {
       description:
-        'Atendimento, agendamento, follow-up, dashboards e sites com IA no WhatsApp: produtos com preço fechado e projetos sob medida. IONEXT, Brasília.',
+        'Agentes de IA no WhatsApp para atendimento, agendamento e follow-up, e sites e landing pages que vendem. IONEXT, Brasília.',
     },
   },
   {

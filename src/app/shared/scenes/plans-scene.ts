@@ -1,6 +1,6 @@
 /**
  * Planos — "três volumes".
- * Agente base, Base + serviços e Sob medida como pilares de camadas empilhadas, cada um
+ * Agente base, Base + serviços e Sites e landing pages como pilares de camadas empilhadas, cada um
  * mais alto que o anterior. O do meio (o plano em destaque) é azul sólido, como na
  * página; os outros são vidro. Partículas sobem pelos pilares: crescimento.
  */

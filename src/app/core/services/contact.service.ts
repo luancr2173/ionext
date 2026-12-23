@@ -55,8 +55,7 @@ export class ContactService {
       atender: 'Demora para qualificar clientes',
       agendar: 'Perda de reuniões por no-show',
       acompanhar: 'Clientes esquecidos no follow-up',
-      enxergar: 'Outro gargalo operacional',
-      sites: 'Outro gargalo operacional',
+      sites: 'Quero um site ou landing page',
     };
     const mapped =
       productBottleneckMap[id.toLowerCase()] || productBottleneckMap[name.toLowerCase()];

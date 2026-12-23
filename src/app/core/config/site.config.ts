@@ -207,15 +207,15 @@ export const SITE_CONFIG = {
     servicos: {
       index: '02',
       label: 'Serviços & soluções',
-      lead: 'Tudo o que a IA faz',
-      em: 'pelo seu funil.',
+      lead: 'Agentes de IA e sites',
+      em: 'que trazem clientes.',
       subtitle:
-        'Produtos prontos com preço fechado para começar rápido, e projetos sob medida para operações que exigem personalização total.',
+        'Agentes de IA que atendem o seu WhatsApp e sites e landing pages que trazem clientes até eles.',
       cta: {
         lead: 'Não sabe por onde',
         em: 'começar?',
-        text: 'Conte como funciona o seu atendimento hoje. A gente indica o produto certo — ou desenha um projeto sob medida.',
-        message: 'Olá! Vi os serviços no site da Ionext e quero ajuda para escolher a solução certa para o meu funil.',
+        text: 'Conte como funciona o seu atendimento hoje. A gente indica o que faz sentido: o agente, o site ou os dois.',
+        message: 'Olá! Vi os serviços no site da Ionext e quero ajuda para escolher entre o agente de IA e o site.',
         secondaryLabel: 'Ver planos',
         secondaryLink: '/planos',
       },
@@ -296,16 +296,14 @@ export const SITE_CONFIG = {
     heroCtaSecondary: 'Ver soluções',
     scrollHint: 'Role para ver o funil',
     marqueeLabel: 'Conecta com o que o seu time já usa',
-    // Integrações citadas em customSolutions — confirme antes de exibir logos oficiais
+    // O que o agente e os sites usam hoje — confirme antes de exibir logos oficiais
     marquee: [
-      'WhatsApp Oficial',
+      'WhatsApp',
       'Google Agenda',
-      'Outlook 365',
-      'TOTVS',
-      'SAP',
-      'Zendesk',
-      'Meta Ads',
-      'Stripe',
+      'Google Meet',
+      'Catálogo em PDF',
+      'Instagram',
+      'Google',
     ],
     neo: {
       label: 'Demonstração',
@@ -316,7 +314,7 @@ export const SITE_CONFIG = {
         'O Neo é treinado com o jeito da sua empresa: preços, regras, tom de voz. Responde em segundos, tira dúvidas, qualifica e marca a reunião — e só passa para o seu time quem está pronto para comprar.',
       bullets: [
         'Responde no WhatsApp em segundos, 24/7',
-        'Agenda direto no Google Agenda ou Outlook',
+        'Agenda direto no Google Agenda',
         'Entrega ao seu time o resumo de cada conversa',
       ],
       cta: 'Quero um Neo na minha empresa',
@@ -346,7 +344,7 @@ export const SITE_CONFIG = {
 
   entryProducts: {
     title: 'Comece por aqui.',
-    subtitle: 'Produtos prontos, com preço fechado.',
+    subtitle: 'Agentes de IA no WhatsApp e sites que vendem.',
     items: [
       {
         id: 'atender',
@@ -364,7 +362,7 @@ export const SITE_CONFIG = {
         highlight: 'Mais reuniões, sem troca de mensagens.',
         whatsappMessage: 'Olá! Gostaria de mais informações e um orçamento da Ionext.\n\n*Serviço de interesse:* Agendamento\n*Finalidade:* Reuniões e demonstrações marcadas direto na agenda do time.\n\nPoderiam me passar uma proposta e detalhes de orçamento para essa solução?',
         description:
-          'Cruza horários disponíveis, envia confirmação, sincroniza com Google Agenda ou Outlook e reduz no-show com lembretes automáticos.',
+          'Cruza horários disponíveis, envia confirmação, sincroniza com o Google Agenda e reduz no-show com lembretes automáticos.',
       },
       {
         id: 'acompanhar',
@@ -374,15 +372,6 @@ export const SITE_CONFIG = {
         whatsappMessage: 'Olá! Gostaria de mais informações e um orçamento da Ionext.\n\n*Serviço de interesse:* Acompanhamento\n*Finalidade:* Follow-up e reativação que se adaptam a cada cliente.\n\nPoderiam me passar uma proposta e detalhes de orçamento para essa solução?',
         description:
           'Retoma propostas paradas, cadencia contatos no momento certo e reativa clientes dormentes com mensagens personalizadas.',
-      },
-      {
-        id: 'enxergar',
-        name: 'Dashboards',
-        subtitle: 'Painel completo com as métricas do funil.',
-        highlight: 'Decisões com dados, em uma tela.',
-        whatsappMessage: 'Olá! Gostaria de mais informações e um orçamento da Ionext.\n\n*Serviço de interesse:* Dashboards\n*Finalidade:* Painel completo com as métricas do funil em tempo real.\n\nPoderiam me passar uma proposta e detalhes de orçamento para essa solução?',
-        description:
-          'Acompanhe métricas do funil em tempo real: taxa de conversão, tempo de resposta, gargalos por etapa e custo por oportunidade.',
       },
       {
         id: 'sites',
@@ -734,7 +723,7 @@ export const SITE_CONFIG = {
       { id: 'semestral', label: 'Semestral', base: 400, service: 200, commitment: 'fidelidade de 6 meses', summary: '13% a menos que o mensal, com fidelidade de 6 meses.' },
       { id: 'anual', label: 'Anual', base: 360, service: 180, commitment: 'fidelidade de 12 meses', summary: '22% a menos que o mensal, com fidelidade de 12 meses.' },
     ] as PlanTerm[],
-    note: 'Dashboards, sites e landing pages são projetos à parte, com orçamento próprio.',
+    note: 'Sites e landing pages têm orçamento por projeto, à parte do agente.',
     items: [
       {
         id: 'base',
@@ -764,29 +753,27 @@ export const SITE_CONFIG = {
         features: [
           'Agendamento com confirmação e lembrete',
           'Follow-up de quem pediu orçamento e sumiu',
-          'Pedidos e orçamentos prontos para a equipe',
           'Áudio e imagem: ouve e lê o que o cliente manda',
-          'Cobrança por Pix ou link de pagamento',
-          'Instagram e chat do site',
+          'Em breve: pedidos e orçamentos, cobrança por Pix ou link, Instagram e chat do site',
         ],
         ctaText: 'Montar meu agente',
         ctaHref: '/contato',
       },
       {
-        id: 'sob-medida',
-        name: 'Sob medida',
-        target: 'Operações complexas',
-        description: 'Projetos com integrações e regras próprias, desenhados a partir de um diagnóstico do seu funil.',
+        id: 'sites',
+        name: 'Sites e landing pages',
+        target: 'Presença online',
+        description: 'Site ou landing page com a cara da sua marca, feito para vender pelo WhatsApp.',
         price: 'Orçamento por projeto',
-        priceNote: 'Depois do diagnóstico gratuito',
+        priceNote: 'Sem mensalidade do agente',
         featured: false,
         features: [
-          'Agentes de vendas e suporte sob medida',
-          'Integrações com ERP e legados',
-          'Segurança avançada e conformidade LGPD',
-          'Treinamento e capacitação do time',
+          'Site institucional ou landing page',
+          'Feito primeiro para o celular',
+          'WhatsApp em cada botão',
+          'Pronto para aparecer no Google',
         ],
-        ctaText: 'Falar com a Ionext',
+        ctaText: 'Quero um site',
         ctaHref: '/contato',
       },
     ] as PlanItem[],
@@ -811,7 +798,7 @@ export const SITE_CONFIG = {
       'Demora para qualificar clientes',
       'Clientes esquecidos no follow-up',
       'Perda de reuniões por no-show',
-      'Integração com ERP / sistemas legados',
+      'Quero um site ou landing page',
       'Outro gargalo operacional',
     ],
     expectationTimeline: [

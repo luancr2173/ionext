@@ -32,7 +32,7 @@ describe('PlansComponent', () => {
     expect(openWhatsAppSpy.mock.calls.map(([c]) => [c.id, c.name, c.description])).toEqual([
       ['base', 'Agente base (semestral)', 'R$ 400 por mês'],
       ['base-servicos', 'Base + serviços (semestral)', 'R$ 400 + R$ 200 por serviço'],
-      ['sob-medida', 'Sob medida', 'Orçamento por projeto'],
+      ['sites', 'Sites e landing pages', 'Orçamento por projeto'],
     ]);
   });
 

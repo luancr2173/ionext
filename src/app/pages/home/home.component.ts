@@ -87,7 +87,7 @@ import { SmoothScrollService, motionRuntimeAvailable } from '../../core/services
         </ol>
 
         <a routerLink="/servicos" class="text-link">
-          <span>Ver todos os serviços e projetos sob medida</span>
+          <span>Ver todos os serviços</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>

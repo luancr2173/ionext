@@ -1,6 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { EntryProductsComponent } from '../../features/entry-products/entry-products.component';
-import { CustomSolutionsComponent } from '../../features/custom-solutions/custom-solutions.component';
 import { PageHeroComponent } from '../../shared/components/page-hero/page-hero.component';
 import { PageCtaComponent } from '../../shared/components/page-cta/page-cta.component';
 import { SITE_CONFIG } from '../../core/config/site.config';
@@ -8,7 +7,7 @@ import { SITE_CONFIG } from '../../core/config/site.config';
 @Component({
   selector: 'app-servicos-page',
   standalone: true,
-  imports: [EntryProductsComponent, CustomSolutionsComponent, PageHeroComponent, PageCtaComponent],
+  imports: [EntryProductsComponent, PageHeroComponent, PageCtaComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -21,7 +20,6 @@ import { SITE_CONFIG } from '../../core/config/site.config';
     />
 
     <app-entry-products />
-    <app-custom-solutions />
 
     <app-page-cta
       [lead]="page.cta.lead"
