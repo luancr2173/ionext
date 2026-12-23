@@ -32,7 +32,7 @@ describe('PlansComponent', () => {
     expect(openWhatsAppSpy.mock.calls.map(([c]) => [c.id, c.name, c.description])).toEqual([
       ['base', 'Agente base (semestral)', 'R$ 400 por mês'],
       ['base-servicos', 'Base + serviços (semestral)', 'R$ 400 + R$ 200 por serviço'],
-      ['sites', 'Sites e landing pages', 'Orçamento por projeto'],
+      ['sites', 'Sites e landing pages', 'Site R$ 497 · Landing page R$ 297'],
     ]);
   });
 
@@ -53,6 +53,6 @@ describe('PlansComponent', () => {
     expect(anual[0]).toContain('R$ 360 por mês');
     expect(anual[0]).toContain('fidelidade de 12 meses');
     expect(anual[1]).toContain('R$ 360 + R$ 180 por serviço');
-    expect(anual[2]).toContain('Orçamento por projeto');
+    expect(anual[2]).toContain('Site R$ 497');
   });
 });

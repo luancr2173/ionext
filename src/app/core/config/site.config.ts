@@ -723,7 +723,7 @@ export const SITE_CONFIG = {
       { id: 'semestral', label: 'Semestral', base: 400, service: 200, commitment: 'fidelidade de 6 meses', summary: '13% a menos que o mensal, com fidelidade de 6 meses.' },
       { id: 'anual', label: 'Anual', base: 360, service: 180, commitment: 'fidelidade de 12 meses', summary: '22% a menos que o mensal, com fidelidade de 12 meses.' },
     ] as PlanTerm[],
-    note: 'Sites e landing pages têm orçamento por projeto, à parte do agente.',
+    note: 'Sites e landing pages são cobrados à parte do agente: o valor da criação, uma vez, e a manutenção todo mês.',
     items: [
       {
         id: 'base',
@@ -764,14 +764,15 @@ export const SITE_CONFIG = {
         name: 'Sites e landing pages',
         target: 'Presença online',
         description: 'Site ou landing page com a cara da sua marca, feito para vender pelo WhatsApp.',
-        price: 'Orçamento por projeto',
-        priceNote: 'Sem mensalidade do agente',
+        price: 'Site R$ 497 · Landing page R$ 297',
+        priceNote: 'Valor da criação. Mais a manutenção mensal obrigatória: R$ 100 no site, R$ 70 na landing page.',
         featured: false,
         features: [
           'Site institucional ou landing page',
           'Feito primeiro para o celular',
           'WhatsApp em cada botão',
           'Pronto para aparecer no Google',
+          'Manutenção mensal: site no ar e atualizado',
         ],
         ctaText: 'Quero um site',
         ctaHref: '/contato',
