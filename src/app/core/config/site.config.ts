@@ -226,7 +226,7 @@ export const SITE_CONFIG = {
       lead: 'Pague só pelo que',
       em: 'o seu agente faz.',
       subtitle:
-        'Agente base por R$ 400 por mês. Cada serviço a mais soma R$ 200, e o primeiro mês é grátis.',
+        'Agente base por R$ 400 por mês. Cada serviço a mais soma R$ 200. O primeiro mês é grátis e, se você continuar, a fidelidade é de 6 meses.',
       cta: {
         lead: 'Não sabe quais serviços',
         em: 'escolher?',
@@ -711,7 +711,7 @@ export const SITE_CONFIG = {
   plans: {
     label: 'Preço aberto',
     title: 'Planos',
-    subtitle: 'Comece pelo agente base e some só os serviços que fazem sentido. O primeiro mês é grátis.',
+    subtitle: 'Comece pelo agente base e some só os serviços que fazem sentido. O primeiro mês é grátis; se continuar, a fidelidade é de 6 meses.',
     note: 'Dashboards, sites e landing pages são projetos à parte, com orçamento próprio.',
     items: [
       {
@@ -720,7 +720,7 @@ export const SITE_CONFIG = {
         target: 'Para começar',
         description: 'O agente de IA que atende o WhatsApp da sua empresa e qualifica cada cliente.',
         price: 'R$ 400 por mês',
-        priceNote: 'Primeiro mês grátis',
+        priceNote: 'Primeiro mês grátis. Depois, fidelidade de 6 meses',
         featured: false,
         features: [
           'Atende no WhatsApp 24 horas por dia',
@@ -739,7 +739,7 @@ export const SITE_CONFIG = {
         badge: 'Monte o seu',
         description: 'O agente base com os serviços que você escolher, para pagar só pelo que usa.',
         price: 'R$ 400 + R$ 200 por serviço',
-        priceNote: 'Por mês, com o primeiro grátis. Ex.: com agendamento e follow-up, R$ 800.',
+        priceNote: 'Por mês. Primeiro mês grátis; depois, fidelidade de 6 meses. Ex.: com agendamento e follow-up, R$ 800.',
         featured: true,
         features: [
           'Agendamento com confirmação e lembrete',

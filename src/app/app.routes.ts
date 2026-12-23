@@ -44,7 +44,7 @@ export const routes: Routes = [
     title: 'Planos e preços de agentes de IA — IONEXT',
     data: {
       description:
-        'Agente de IA no WhatsApp por R$ 400 por mês, com o primeiro mês grátis. Cada serviço a mais, como agendamento ou follow-up, soma R$ 200.',
+        'Agente de IA no WhatsApp por R$ 400 por mês, mais R$ 200 por serviço. Primeiro mês grátis e fidelidade de 6 meses para quem continuar.',
     },
   },
   {
