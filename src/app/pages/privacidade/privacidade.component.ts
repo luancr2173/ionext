@@ -26,13 +26,14 @@ import { SITE_CONFIG } from '../../core/config/site.config';
 
         <h2>Quem somos</h2>
         <p>
-          A IONEXT é uma empresa de Brasília/DF que cria agentes de inteligência artificial para WhatsApp,
+          A IONEXT (CNPJ 36.765.378/0001-23) é uma empresa de Brasília/DF que cria agentes de inteligência artificial para WhatsApp,
           sites e landing pages. Esta política explica como tratamos dados pessoais no site
           ionext.com.br, no nosso atendimento pelo WhatsApp e no aplicativo que conecta a nossa agenda do
           Google, seguindo a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).
         </p>
         <p>
-          Para qualquer assunto de privacidade, escreva para
+          A IONEXT é a responsável (controladora) por esses dados. Para qualquer assunto de privacidade,
+          escreva para
           <a [href]="'mailto:' + email">{{ email }}</a>.
         </p>
 
