@@ -67,6 +67,17 @@ export const routes: Routes = [
         'Fale com a IONEXT pelo WhatsApp ou pelo formulário e receba em até 24h um diagnóstico gratuito do seu funil de vendas. Agência de IA em Brasília.',
     },
   },
+  {
+    // Endereço cadastrado no Google Auth Platform (app do Google Agenda): não mudar.
+    path: 'privacidade',
+    loadComponent: () =>
+      import('./pages/privacidade/privacidade.component').then((m) => m.PrivacidadePageComponent),
+    title: 'Política de privacidade — IONEXT',
+    data: {
+      description:
+        'Como a IONEXT trata dados pessoais no site, no atendimento por IA no WhatsApp e no Google Agenda, e como pedir correção ou exclusão.',
+    },
+  },
   // O CRM (src/app/crm) está guardado para o futuro e fora do site desde 22/12/2026.
   // Para voltar: reverta o commit que tirou esta rota e reative o Supabase `ionext-crm`.
   {

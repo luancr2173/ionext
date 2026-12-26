@@ -280,6 +280,13 @@ export const SITE_CONFIG = {
         'Preencha o formulário para receber um diagnóstico preliminar gratuito do seu funil — ou chame direto no WhatsApp.',
       whatsappMessage: 'Olá! Estou na página de contato da Ionext e prefiro conversar direto pelo WhatsApp.',
     },
+    privacidade: {
+      index: '07',
+      label: 'Privacidade',
+      lead: 'Política de',
+      em: 'privacidade.',
+      subtitle: 'Quais dados a IONEXT recebe, para que usa e como você pede para corrigir ou apagar.',
+    },
     notFound: {
       index: '404',
       label: 'Página não encontrada',

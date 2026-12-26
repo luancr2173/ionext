@@ -135,7 +135,10 @@ import { RevealDirective } from '../../core/directives/reveal.directive';
 
         <!-- Bottom Row: Copyright + Animation Controller -->
         <div class="footer-bottom-row" appReveal [appRevealDelay]="150">
-          <p class="footer-copyright">{{ brandConfig.copyright }}</p>
+          <p class="footer-copyright">
+            {{ brandConfig.copyright }}
+            <a routerLink="/privacidade" class="footer-legal-link">Política de privacidade</a>
+          </p>
 
           <!-- Animation Control Selector -->
           <div class="footer-motion-control" aria-label="Controle de animações">
