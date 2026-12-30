@@ -46,12 +46,13 @@ describe('PlansComponent', () => {
 
     const mensal = pick('mensal');
     expect(mensal[0]).toContain('R$ 460 por mês');
-    expect(mensal[0]).toContain('sem fidelidade');
+    expect(mensal[0]).toContain('Sem fidelidade');
+    expect(mensal.join(' ')).not.toContain('grátis');
     expect(mensal[1]).toContain('R$\u00a0920');
 
     const anual = pick('anual');
     expect(anual[0]).toContain('R$ 360 por mês');
-    expect(anual[0]).toContain('fidelidade de 12 meses');
+    expect(anual[0]).toContain('Primeiro mês grátis. Depois, fidelidade de 12 meses');
     expect(anual[1]).toContain('R$ 360 + R$ 180 por serviço');
     expect(anual[2]).toContain('Site R$ 497');
   });

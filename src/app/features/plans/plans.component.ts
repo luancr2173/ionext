@@ -135,7 +135,7 @@ export class PlansComponent {
 
   private priceFor(plan: PlanItem, t: PlanTerm): Pick<PlanItem, 'price' | 'priceNote'> {
     const brl = (value: number) => `R$ ${value.toLocaleString('pt-BR')}`;
-    const free = `Primeiro mês grátis. Depois, ${t.commitment}.`;
+    const free = t.freeMonth ? `Primeiro mês grátis. Depois, ${t.commitment}.` : 'Sem fidelidade.';
     if (plan.pricing === 'base') {
       return { price: `${brl(t.base)} por mês`, priceNote: free };
     }

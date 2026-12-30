@@ -65,6 +65,8 @@ export interface PlanTerm {
   service: number;
   /** completa "Primeiro mês grátis. Depois, …" */
   commitment: string;
+  /** só os planos com fidelidade têm o primeiro mês grátis, que não conta no prazo */
+  freeMonth: boolean;
   summary: string;
 }
 
@@ -241,7 +243,7 @@ export const SITE_CONFIG = {
       lead: 'Pague só pelo que',
       em: 'o seu agente faz.',
       subtitle:
-        'Escolha o prazo e some só os serviços que fazem sentido. No semestral, o agente base custa R$ 400 por mês e cada serviço a mais, R$ 200. O primeiro mês é grátis em todos os planos.',
+        'Escolha o prazo e some só os serviços que fazem sentido. No semestral, o agente base custa R$ 400 por mês e cada serviço a mais, R$ 200. Contratando com fidelidade, no semestral ou no anual, o primeiro mês é grátis.',
       cta: {
         lead: 'Não sabe quais serviços',
         em: 'escolher?',
@@ -723,12 +725,12 @@ export const SITE_CONFIG = {
   plans: {
     label: 'Preço aberto',
     title: 'Planos',
-    subtitle: 'O primeiro mês é grátis em todos. Depois, quanto maior o prazo, menor a mensalidade.',
+    subtitle: 'Nos planos com fidelidade, o primeiro mês é grátis e não conta no prazo. E quanto maior o prazo, menor a mensalidade.',
     defaultTerm: 'semestral',
     terms: [
-      { id: 'mensal', label: 'Mensal', base: 460, service: 230, commitment: 'sem fidelidade', summary: 'Sem fidelidade: cancele quando quiser.' },
-      { id: 'semestral', label: 'Semestral', base: 400, service: 200, commitment: 'fidelidade de 6 meses', summary: '13% a menos que o mensal, com fidelidade de 6 meses.' },
-      { id: 'anual', label: 'Anual', base: 360, service: 180, commitment: 'fidelidade de 12 meses', summary: '22% a menos que o mensal, com fidelidade de 12 meses.' },
+      { id: 'mensal', label: 'Mensal', base: 460, service: 230, commitment: 'sem fidelidade', freeMonth: false, summary: 'Sem fidelidade: cancele quando quiser. O mês grátis vale no semestral e no anual.' },
+      { id: 'semestral', label: 'Semestral', base: 400, service: 200, commitment: 'fidelidade de 6 meses', freeMonth: true, summary: '1 mês grátis + 6 meses de fidelidade. Mensalidade 13% menor que a do mensal.' },
+      { id: 'anual', label: 'Anual', base: 360, service: 180, commitment: 'fidelidade de 12 meses', freeMonth: true, summary: '1 mês grátis + 12 meses de fidelidade. Mensalidade 22% menor que a do mensal.' },
     ] as PlanTerm[],
     note: 'Sites e landing pages são cobrados à parte do agente: o valor da criação, uma vez, e a manutenção todo mês.',
     items: [
